@@ -2,9 +2,14 @@
 
 **Cover faces and wipe hidden details before you post a photo. Everything happens on your own phone.**
 
+![Stays on your phone. It never sends your photos. Check every picture yourself. Use it at your own risk, there is no guarantee.](docs/safety.svg)
+
 ![Four slides that run on into each other: Polaroids of old paintings on a whiteboard, every face covered by a bear](docs/guide/slides.jpg)
 
 [**Try it in your browser**](https://askewmisins.github.io/photo-board/) · [**Download the Android app**](https://github.com/AskewMisins/photo-board/releases/latest) · [How to use it](#how-to-use-it) · [How it works](#how-it-works)
+
+> [!NOTE]
+> **This one runs on your phone, not on a server,** so there's nothing to open to the internet. But it can miss a face, or something else that gives you away. Look at every picture before you post it. What you post is at your own risk.
 
 ## Why I made it
 

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 164" width="900" height="164" role="img" aria-label="Stays on your phone. It never sends your photos. Check every picture yourself. Use it at your own risk. There is no guarantee.">
+<rect x="1.5" y="1.5" width="897" height="161" rx="18" fill="#1d2b27" stroke="#ffc857" stroke-width="3"/>
+<g fill="none" stroke="#ffc857" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><rect x="62" y="30" width="56" height="104" rx="10"/><path d="M83 122h14"/><rect x="78" y="76" width="24" height="20" rx="4"/><path d="M83 76v-6a7 7 0 0 1 14 0v6"/></g>
+<g font-family="-apple-system,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<text x="172" y="62" font-size="38" font-weight="700" fill="#ffc857">Stays on your phone</text>
+<text x="172" y="101" font-size="25" fill="#ffffff">It never sends your photos. Check every picture yourself.</text>
+<text x="172" y="135" font-size="22" fill="#b9c9c3">Use it at your own risk. There is no guarantee.</text>
+</g></svg>
