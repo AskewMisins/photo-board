@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"
+    />
+    <!-- This line is the promise: the browser itself blocks every connection, so no photo can leave this page. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src blob: 'self'; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src data:; manifest-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    />
+    <meta name="theme-color" content="#141817" media="(prefers-color-scheme:dark)" />
+    <meta name="theme-color" content="#e6e9e8" />
+    <link rel="manifest" href="photos.webmanifest" />
+    <link rel="icon" href="photos-192.png" />
+    <title>Photo board</title>
+    <style>
+      {{fonts}} {{css}}
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Photo board</h1>
+      <span id="say" role="status"></span>
+    </header>
+    <main>
+      <section id="photos">
+        <div id="none" class="empty">
+          <h2>Pick the photos you want to post</h2>
+          <p class="dim">
+            Every face gets covered, and you choose which ones may show. The photos stay on this phone.
+          </p>
+        </div>
+        <div id="grid"></div>
+        <p id="hint" class="dim pad" style="margin: 0; padding-bottom: 8px">
+          Hold a photo and drag it to change the order.
+        </p>
+        <div class="pad">
+          <label class="btn main" style="width: 100%"
+            ><span id="more">Choose photos</span><input id="pick" type="file" accept="image/*" multiple
+          /></label>
+        </div>
+      </section>
+      <section id="faces">
+        <div id="stage"><canvas id="fc"></canvas></div>
+        <div class="strip" id="strip"></div>
+        <p class="dim pad" id="ftext" style="margin: 4px 0 0; padding-bottom: 0"></p>
+        <div class="tools">
+          <div class="row" id="kinds"></div>
+          <div class="row" id="who"></div>
+          <div class="row" id="blurrow">
+            <input id="soft" type="range" min="6" max="16" step="1" aria-label="How strong the blur is" />
+          </div>
+          <p id="softt" class="dim pad" style="margin: 0; padding-bottom: 0">
+            Right is stronger. A blur looks natural, but a sticker is safer: with a light blur, somebody who
+            knows the child can still recognise it.
+          </p>
+        </div>
+      </section>
+      <section id="look">
+        <div id="board">
+          <div id="wall"><div id="sel"></div></div>
+        </div>
+        <div id="plainnote" class="empty" hidden>
+          <h2>Only the photos</h2>
+          <p class="dim">
+            Each photo keeps its own shape. Faces are covered and all hidden details are gone.
+          </p>
+        </div>
+        <div id="dots"></div>
+        <div class="tools" id="la" style="height: 42%; overflow-y: auto"></div>
+      </section>
+      <section id="save"><div id="out"></div></section>
+    </main>
+    <nav>
+      <button data-t="photos">Photos</button><button data-t="faces">Faces</button
+      ><button data-t="look">Look</button><button data-t="save">Save</button>
+    </nav>
+    <script type="text/plain" id="wasm">
+      {{wasm}}
+    </script>
+    <script type="text/plain" id="weights">
+      {{weights}}
+    </script>
+    <script id="engine">
+      {{engine}}
+    </script>
+    <script>
+      {{app}} {{board}}
+    </script>
+  </body>
+</html>
