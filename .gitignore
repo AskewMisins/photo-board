@@ -3,3 +3,14 @@ android/build/
 android/out/
 __pycache__/
 *.keystore*
+.env
+*.log
+*.jks
+*.p12
+*.key
+*.pem
+*.pass
+*.apk
+*.bak-*
+local.properties
+keystore.properties

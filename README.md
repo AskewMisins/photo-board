@@ -13,7 +13,7 @@
 
 ## Why I made it
 
-I'm a parent, and I like sharing photos of our life. But a small child can't say yes to having their face online.
+Photo board is for parents who care about privacy. You want to share photos of your life, but a small child can't say yes to having their face online.
 
 Once a face is out there, you can't take it back:
 
@@ -21,7 +21,7 @@ Once a face is out there, you can't take it back:
 - **Big companies** can learn a face and follow a person for years, before that person is old enough to have an opinion.
 - **The file itself** can tell where the photo was taken, when, and with which phone.
 
-So the face has to be gone *before* the photo gets anywhere near an app like Instagram. A see-through layer on top doesn't help, because the face is still there underneath. My child can decide about their own face when they are old enough.
+So the face has to be gone *before* the photo gets anywhere near an app like Instagram. A see-through layer on top doesn't help, because the face is still there underneath. A child can decide about their own face when they are old enough.
 
 I didn't find a tool that did this the way I wanted, so I made one.
 
@@ -155,6 +155,7 @@ No frameworks and nothing to install for the page. `python3 build.py` puts every
 - **One function, `drawPhoto()`, draws every photo**, on screen and in the saved file, so a cover can't be forgotten in one of them.
 - **Tests:** `node tests/phone.mjs docs out tests/walk.mjs photo1.jpg photo2.jpg`. They need Node and Chromium, or set `BROWSER=google-chrome`. `tests/clean.mjs` paints different colors under each cover and checks that the saved picture stays the same.
 - **Android:** `KEY=/folder/with/your/key bash android/build.sh 1 1.0`
+  **Never put your signing key or its password on GitHub.** Whoever has it can bring out a fake update of your app. Keep it outside this folder.
 
 ## How it was made
 
