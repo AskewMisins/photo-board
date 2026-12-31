@@ -3,6 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")"; VC=$1; VN=$2; KEY=${KEY:?folder with your signing key}
 SDK=${ANDROID_HOME:-$HOME/Android/Sdk}; BT=$SDK/build-tools/37.0.0; JAR=$SDK/platforms/android-37.0/android.jar; 
+grep -q "^const VERSION = '$VN';" ../report.js || { echo "report.js has another version than $VN"; exit 1; }
 python3 ../build.py app
 rm -rf build; mkdir -p build/gen build/classes build/dex out
 "$BT/aapt2" compile --dir res -o build/res.zip

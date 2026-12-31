@@ -258,11 +258,13 @@ label:focus-within {
   position: relative;
   margin: 0 16px;
 }
+#stage {
+  touch-action: none;
+}
 #fc {
   position: absolute;
   inset: 0;
   margin: auto;
-  touch-action: none;
   border-radius: 4px;
 }
 .strip {
@@ -407,9 +409,12 @@ input[type='text'] {
   position: absolute;
   border: 3px solid var(--pen);
   border-radius: 4px;
-  touch-action: none;
+  pointer-events: none;
   display: none;
-  cursor: move;
+}
+#board.hold {
+  touch-action: none;
+  overflow: hidden;
 }
 #dots {
   flex: none;
@@ -468,6 +473,254 @@ input[type='text'] {
 .th.busy canvas {
   opacity: 0.45;
 }
+/* small grey lines at the bottom of the first page, and the report */
+#foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px 10px;
+}
+#rep .btn {
+  flex: 1 0 auto;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0 14px;
+}
+#foot a,
+#foot button,
+#stop button,
+#rep p a {
+  border: 0;
+  background: none;
+  min-height: 0;
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 20px;
+  text-decoration: none;
+  padding: 6px 12px;
+}
+#stop {
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  text-align: center;
+  font-size: 14px;
+}
+#stop button,
+#rep p a {
+  color: var(--pen);
+  font-size: inherit;
+  padding: 7px 6px;
+}
+#rep p a {
+  padding: 0;
+  text-decoration: underline;
+}
+#report {
+  overflow-y: auto;
+}
+#rep {
+  padding: 4px 16px 24px;
+}
+#rep h2 {
+  font:
+    600 22px/1.2 BarlowC,
+    sans-serif;
+  margin: 8px 0 4px;
+}
+#rep pre {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  font:
+    13px/1.5 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 42vh; /* so that Copy stays in sight */
+  overflow-y: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+/* ready styles */
+.style {
+  flex: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 80px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--dim);
+  text-align: center;
+}
+.style canvas {
+  display: block;
+  width: 76px;
+  height: 95px;
+  margin: 2px auto 4px;
+  border-radius: 6px;
+  background: var(--line);
+}
+.style.on {
+  color: var(--pen);
+  font-weight: 600;
+}
+.style.on canvas {
+  outline: 3px solid var(--pen);
+  outline-offset: 1px;
+}
+select.chip {
+  color: inherit;
+  background: var(--panel);
+  max-width: 46vw;
+}
+/* the picker and the big photo lie over everything */
+.over {
+  position: fixed;
+  inset: env(safe-area-inset-top) 0 0;
+  z-index: 20;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.over[hidden] {
+  display: none;
+}
+#view {
+  background: #0d100f;
+  color: #f1f4f3;
+  --line: #4a5552;
+  --pen: #8fb0ff;
+  --on: #0d1a38;
+  --dim: #b4bfbc;
+  z-index: 21;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.bar button {
+  width: 56px;
+  height: 52px;
+  border: 0;
+  background: none;
+  font-size: 30px;
+  line-height: 1;
+}
+.bar b {
+  font:
+    600 21px/1.2 BarlowC,
+    sans-serif;
+}
+#va {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+}
+#va > * {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+#va > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.foot {
+  flex: none;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+}
+.foot .btn.main {
+  flex: 1;
+}
+.foot .btn:disabled {
+  opacity: 1;
+  background: none;
+  color: var(--dim);
+  border-color: transparent;
+  font-weight: 400;
+}
+#ls {
+  flex: none;
+  padding-bottom: 8px;
+}
+#lm {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 4px;
+  display: flex;
+  flex-direction: column;
+}
+.mo {
+  flex: none;
+}
+.mo h3 {
+  font:
+    600 19px/1 BarlowC,
+    sans-serif;
+  margin: 0;
+  padding: 14px 8px 8px;
+}
+.lg {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  align-content: start;
+}
+.lt {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: var(--line);
+  overflow: hidden;
+}
+.lt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.lt b {
+  display: none;
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--pen);
+  color: var(--on);
+  font:
+    600 16px/26px BarlowC,
+    sans-serif;
+}
+.lt.on b {
+  display: block;
+}
+.lt.on img {
+  transform: scale(0.86);
+  border-radius: 6px;
+}
+.lt.in img {
+  opacity: 0.4;
+}
 
     </style>
   </head>
@@ -486,21 +739,23 @@ input[type='text'] {
         </div>
         <div id="grid"></div>
         <p id="hint" class="dim pad" style="margin: 0; padding-bottom: 8px">
-          Hold a photo and drag it to change the order.
+          Tap a photo to see it big. Hold and drag it to change the order.
         </p>
         <div class="pad">
           <label class="btn main" style="width: 100%"
             ><span id="more">Choose photos</span><input id="pick" type="file" accept="image/*" multiple
           /></label>
         </div>
+        <p id="stop" class="dim pad" hidden></p>
+        <footer id="foot"></footer>
       </section>
       <section id="faces">
         <div id="stage"><canvas id="fc"></canvas></div>
         <div class="strip" id="strip"></div>
         <p class="dim pad" id="ftext" style="margin: 4px 0 0; padding-bottom: 0"></p>
         <div class="tools">
-          <div class="row" id="kinds"></div>
           <div class="row" id="who"></div>
+          <div class="row" id="kinds"></div>
           <div class="row" id="blurrow">
             <input id="soft" type="range" min="6" max="16" step="1" aria-label="How strong the blur is" />
           </div>
@@ -524,11 +779,23 @@ input[type='text'] {
         <div class="tools" id="la" style="height: 42%; overflow-y: auto"></div>
       </section>
       <section id="save"><div id="out"></div></section>
+      <section id="report"><div id="rep"></div></section>
     </main>
     <nav>
       <button data-t="photos">Photos</button><button data-t="faces">Faces</button
       ><button data-t="look">Look</button><button data-t="save">Save</button>
     </nav>
+    <div id="lib" class="over" hidden>
+      <div class="bar"><button id="lx" aria-label="Close">×</button><b>Pick photos</b></div>
+      <div class="row" id="ls"></div>
+      <div id="lm"></div>
+      <div class="foot" id="lb"></div>
+    </div>
+    <div id="view" class="over" hidden>
+      <div class="bar"><button id="vx" aria-label="Close">×</button><b id="vt"></b></div>
+      <div id="va"></div>
+      <div class="foot" id="vb"></div>
+    </div>
     <script type="text/plain" id="wasm">
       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
     </script>
@@ -602,6 +869,34 @@ function back(v, [x, y, w, h, s]) {
   if (v.t === 3) [x, y, w, h] = [v.w - y - h, x, h, w];
   return [x + v.x, y + v.y, w, h, s];
 }
+// The day the photo was taken, out of the hidden details. Only used to sort by month; it never gets into a saved picture.
+function taken(b) {
+  try {
+    const v = new DataView(b);
+    if (v.getUint16(0) !== 0xffd8) return 0;
+    for (let i = 2; i + 12 < v.byteLength; ) {
+      const m = v.getUint16(i);
+      if (m === 0xffda) return 0;
+      if (m === 0xffe1 && v.getUint32(i + 4) === 0x45786966) {
+        const t = i + 10,
+          le = v.getUint16(t) === 0x4949,
+          u2 = (o) => v.getUint16(t + o, le),
+          u4 = (o) => v.getUint32(t + o, le),
+          find = (d, tag) => {
+            for (let n = u2(d), k = 0; k < n; k++) if (u2(d + 2 + k * 12) === tag) return u4(d + 10 + k * 12);
+            return 0;
+          },
+          ex = find(u4(4), 0x8769),
+          at = ex && (find(ex, 0x9003) || find(ex, 0x9004));
+        if (!at) return 0;
+        const s = String.fromCharCode(...new Uint8Array(b, t + at, 19)).match(/\d+/g).map(Number);
+        return s[0] > 1900 ? new Date(s[0], s[1] - 1, s[2], s[3], s[4], s[5]).getTime() || 0 : 0;
+      }
+      i += 2 + v.getUint16(i + 2);
+    }
+  } catch {} // a photo without a day is fine
+  return 0;
+}
 // Everything heavy happens here: opening the photo, making it smaller, looking for faces. The page only gets the result.
 function look(go, big) {
   const w = big.width,
@@ -651,13 +946,14 @@ if (typeof document === 'undefined' && typeof self !== 'undefined') {
     }
     let big;
     try {
+      const date = taken(await d.file.slice(0, 262144).arrayBuffer());
       const img = await createImageBitmap(d.file);
       big = shrink(img, d.side);
       img.close();
       const small = shrink(big, 420),
         a = await createImageBitmap(big),
         b = await createImageBitmap(small);
-      postMessage({ id: d.id, c: a, s: b }, [a, b]);
+      postMessage({ id: d.id, c: a, s: b, date }, [a, b]);
     } catch (e) {
       return postMessage({ id: d.id, bad: String(e) });
     }
@@ -679,7 +975,8 @@ if (typeof document === 'undefined' && typeof self !== 'undefined') {
 //   L      the look of the board       face   the face that was tapped last
 //   items  where each photo lies on the board (place, width, tilt)
 //   SW     width of one slide in pixels
-//   cover  the sticker or blur that is used for all faces; a face can also have its own (face.kind)
+//   cover  the sticker or blur for all photos. A photo can have its own (p.kind), and so can one face (f.kind).
+//          The nearest one counts: first the face, then the photo, then all.
 //
 // Every photo is drawn by drawPhoto(), on screen and in the saved file. That is what keeps faces covered.
 
@@ -724,11 +1021,12 @@ const P = []; // the photos: {id, c (canvas), w, h, faces, state}
 let ids = 0,
   cur = null,
   face = null,
-  oneFace = false,
+  scope = 'all', // what the stickers change while no face is chosen: 'photo' or 'all'
   own = null;
 const cover = { kind: '🐻', blur: 10, ...keep.get('cover', {}) };
 const LOOK = {
   mode: 'board',
+  plan: 'rows', // rows, drop (overlapping) or year (a slide for each month)
   bg: 'white',
   color: '#d9e4ee',
   frame: 'polaroid',
@@ -741,7 +1039,9 @@ const LOOK = {
 let L = { ...LOOK, ...keep.get('look', {}), title: '' },
   items = new Map(),
   slides = 1,
+  labels = [], // the months on the board
   sel = null;
+const MAX = 60;
 
 /* ── faces ─────────────────────────────────────────────── */
 const crew = [],
@@ -770,9 +1070,11 @@ function worker() {
       p.w = d.c.width;
       p.h = d.c.height;
       p.state = 'wait';
+      p.date ||= d.date || p.file?.lastModified || 0; // only to sort by month, never saved
     } else {
       w.free = 1;
-      if (d.bad) console.log('not opened:', p.name, d.bad);
+      if (d.bad) step(p.again ? 'gone' : 'bad', NaN, tidy(d.bad));
+      if (d.failed) step('seek', NaN, tidy(d.failed));
       if (d.bad && !p.again) {
         p.again = 1;
         slow = 1;
@@ -801,6 +1103,8 @@ function worker() {
       pump();
     }
     if (!todo.length && !Object.keys(where).length) {
+      if (began) step('ready', (Date.now() - began) / 1000);
+      began = 0;
       if (tab !== 'look' || !items.size) layout();
       if (gone.length) {
         const g = gone.splice(0).join(', ');
@@ -818,6 +1122,7 @@ function worker() {
     draw();
   };
   w.onerror = (e) => {
+    oops(e.message);
     w.free = 0;
     const i = crew.indexOf(w);
     if (i >= 0) crew.splice(i, 1);
@@ -835,7 +1140,8 @@ function worker() {
   return w;
 }
 const gone = [];
-let slow = 0;
+let slow = 0,
+  began = 0; // when the photos were added, for the report
 function pump() {
   for (const w of crew)
     if (w.free && todo.length && !(slow && Object.keys(where).length)) {
@@ -855,15 +1161,17 @@ async function hand(w, p) {
     } catch {
       file = null;
     }
-  w.postMessage({ id: p.id, file, side: P.length > 25 ? 1500 : 1920 });
+  w.postMessage({ id: p.id, file, side: P.length > 40 ? 1200 : P.length > 25 ? 1500 : 1920 });
 }
-const kindOf = (f) => f.kind || cover.kind;
+const kindOf = (p, f) => f?.kind || p.kind || cover.kind,
+  blurOf = (p, f) => f?.blur || p.blur || cover.blur;
 // The blur really throws the face away: it is made from a few big dots, and what lies between them is gone from the file.
 function patch(p, f) {
-  const key = [f.x, f.y, f.r, cover.blur].map(Math.round).join();
+  const strength = blurOf(p, f),
+    key = [f.x, f.y, f.r, strength].map(Math.round).join();
   if (f.pk === key) return f.patch;
   const R = f.r * 1.5,
-    n = Math.max(6, Math.round(2.2 * cover.blur)),
+    n = Math.max(6, Math.round(2.2 * strength)),
     a = cv(256, 256),
     x = a.getContext('2d', { willReadFrequently: true });
   x.imageSmoothingQuality = 'high';
@@ -937,7 +1245,7 @@ function patch(p, f) {
 }
 function drawCover(x, p, f) {
   if (!f.on) return;
-  const k = kindOf(f),
+  const k = kindOf(p, f),
     r = f.r;
   if (k === 'blur') return void x.drawImage(patch(p, f), f.x - r * 1.5, f.y - r * 1.5, r * 3, r * 3);
   x.save();
@@ -954,12 +1262,15 @@ function drawCover(x, p, f) {
     x.beginPath();
     x.arc(f.x, f.y, r * 0.93, 0, 7);
     x.clip();
-    x.drawImage(own, f.x - r * 0.93, f.y - r * 0.93, r * 1.86, r * 1.86);
+    x.translate(f.x, f.y);
+    x.rotate(f.a || 0);
+    x.drawImage(own, -r * 0.93, -r * 0.93, r * 1.86, r * 1.86);
     x.restore();
     return;
   }
   x.save();
   x.translate(f.x, f.y);
+  x.rotate(f.a || 0);
   x.scale(r / 100, r / 100);
   x.font = '128px "Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif';
   x.textAlign = 'center';
@@ -971,7 +1282,7 @@ function drawCover(x, p, f) {
   x.restore();
 }
 // Every place that shows or saves a photo goes through here, so a covered face is covered everywhere.
-function drawPhoto(x, p, s, dx, dy, dw, dh) {
+function drawPhoto(x, p, s, dx, dy, dw, dh, without) {
   x.save();
   x.beginPath();
   x.rect(dx, dy, dw, dh);
@@ -981,35 +1292,68 @@ function drawPhoto(x, p, s, dx, dy, dw, dh) {
   x.translate(-s.x, -s.y);
   x.imageSmoothingQuality = 'high';
   x.drawImage(dw / s.w <= p.s.width / p.w ? p.s : p.c, 0, 0, p.w, p.h);
-  for (const f of p.faces) drawCover(x, p, f);
+  for (const f of p.faces) if (f !== without) drawCover(x, p, f);
   x.restore();
 }
-function cropTo(p, a) {
+// The box around all heads, hair included.
+function heads(p) {
+  const F = p.faces;
+  if (!F.length) return null;
+  const x = Math.max(0, Math.min(...F.map((f) => f.x - f.r * 1.1))),
+    y = Math.max(0, Math.min(...F.map((f) => f.y - f.r * 1.45)));
+  return {
+    x,
+    y,
+    w: Math.min(p.w, Math.max(...F.map((f) => f.x + f.r * 1.1))) - x,
+    h: Math.min(p.h, Math.max(...F.map((f) => f.y + f.r * 1.15))) - y,
+  };
+}
+// The part of a photo that is shown in a frame of shape a (width / height). By itself it goes around the heads and
+// never cuts one off if they fit. p.crop is what you chose yourself: the middle (0 to 1) and how far zoomed in.
+function cropTo(p, a, auto) {
   let w = p.w,
     h = p.h;
   if (w / h > a) w = h * a;
-  else h = w / a; // cut to a shape, around the faces if there are any
-  const F = p.faces,
-    mx = F.length
-      ? (Math.min(...F.map((f) => f.x - f.r)) + Math.max(...F.map((f) => f.x + f.r))) / 2
-      : p.w / 2,
-    my = F.length
-      ? (Math.min(...F.map((f) => f.y - f.r)) + Math.max(...F.map((f) => f.y + f.r))) / 2 + h * 0.06
-      : p.h / 2;
-  return { x: clamp(mx - w / 2, 0, p.w - w), y: clamp(my - h / 2, 0, p.h - h), w, h };
+  else h = w / a;
+  const c = !auto && p.crop;
+  if (c) {
+    w /= c.z;
+    h /= c.z;
+    return { x: clamp(c.x * p.w - w / 2, 0, p.w - w), y: clamp(c.y * p.h - h / 2, 0, p.h - h), w, h };
+  }
+  const b = heads(p);
+  let x = (p.w - w) / 2,
+    y = (p.h - h) * 0.4;
+  if (b) {
+    x = b.x + b.w / 2 - w / 2;
+    y = b.y + b.h / 2 + h * 0.06 - h / 2;
+    if (b.w <= w) x = clamp(x, b.x + b.w - w, b.x);
+    if (b.h <= h) y = clamp(y, b.y + b.h - h, b.y);
+    else y = b.y;
+  }
+  return { x: clamp(x, 0, p.w - w), y: clamp(y, 0, p.h - h), w, h };
+}
+// Do all heads fit in a frame of this shape? If not, the frame takes the shape of the photo.
+function headsFit(p, a) {
+  const b = heads(p),
+    c = cropTo(p, a, true);
+  return !b || (b.w <= c.w * 1.02 && b.h <= c.h * 1.02);
 }
 
 /* ── photos ────────────────────────────────────────────── */
 function add(files) {
+  const was = P.length;
   for (const f of files) {
-    if (P.length >= 40) {
-      alert('40 photos is the most at a time.');
+    if (P.length >= MAX) {
+      alert(MAX + ' photos is the most at a time.');
       break;
     }
     const p = {
       id: ++ids,
       file: f.src ? null : f,
       src: f.src,
+      date: f.date || 0,
+      lib: f.lib,
       name: f.name || 'one photo',
       faces: [],
       state: 'open',
@@ -1018,20 +1362,26 @@ function add(files) {
     P.push(p);
     todo.push(p);
   }
+  step('add', P.length - was);
+  began ||= Date.now();
+  alive(true);
   while (crew.length < Math.min(2, navigator.hardwareConcurrency || 1)) crew.push(worker());
   pump();
   draw();
 }
 // Small pictures are kept, and only made again when something on them changed.
-function thumb(p, size) {
-  const key = p.c
-    ? cover.kind +
-      cover.blur +
+const thumbKey = (p) =>
+  p.c
+    ? kindOf(p) +
+      blurOf(p) +
+      JSON.stringify(p.crop || 0) +
       (own ? own.n : '') +
       JSON.stringify(p.faces, (k, v) =>
-        k === 'patch' || k === 'pk' ? undefined : typeof v === 'number' ? Math.round(v) : v,
+        k === 'patch' || k === 'pk' ? undefined : typeof v === 'number' ? Math.round(v * 100) / 100 : v,
       )
     : '-';
+function thumb(p, size) {
+  const key = thumbKey(p);
   p.th ??= {};
   const o = p.th[size];
   if (o?.key === key) return o.c;
@@ -1070,13 +1420,16 @@ function grid() {
   g.hidden = !P.length;
   $('#more').textContent = P.length ? 'Add more photos' : 'Choose photos';
   $('#hint').hidden = P.length < 2;
+  foot();
+  stopLine();
 }
 {
   let t = null,
     lift = null,
     at = null,
     to = null,
-    side = 0;
+    side = 0,
+    tapped = null;
   const g = $('#grid'),
     end = (ok) => {
       clearTimeout(t);
@@ -1096,7 +1449,9 @@ function grid() {
     const h = e.target.closest('.th');
     if (!h || e.target.closest('.x')) return;
     at = [e.clientX, e.clientY];
+    tapped = h;
     t = setTimeout(() => {
+      tapped = null;
       lift = h;
       h.classList.add('lift');
       navigator.vibrate?.(20);
@@ -1104,7 +1459,10 @@ function grid() {
   });
   addEventListener('pointermove', (e) => {
     if (!lift) {
-      if (at && Math.hypot(e.clientX - at[0], e.clientY - at[1]) > 9) clearTimeout(t);
+      if (at && Math.hypot(e.clientX - at[0], e.clientY - at[1]) > 9) {
+        clearTimeout(t);
+        tapped = null;
+      }
       return;
     }
     const h = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.th');
@@ -1118,12 +1476,18 @@ function grid() {
       h.classList.toggle('after', !!side);
     }
   });
+  g.addEventListener('click', (e) => {
+    const h = tapped;
+    tapped = null;
+    if (h && h.p.c && !e.target.closest('.x')) showPhoto(P.indexOf(h.p));
+  });
   addEventListener('pointerup', () => {
     at = null;
     end(true);
   });
   addEventListener('pointercancel', () => {
     at = null;
+    tapped = null;
     if (!lift) end(false);
   });
   document.addEventListener(
@@ -1137,29 +1501,46 @@ function grid() {
 }
 
 /* ── covering faces ────────────────────────────────────── */
-let fk = 1;
+// Tap a cover to choose it. From then on your fingers may be anywhere: one moves it, two size and turn it.
+let fk = 1,
+  under = null; // the big photo without the chosen cover, so moving one doesn't draw everything again
 function faces() {
   if (!cur || !P.includes(cur)) {
     cur = P[0];
     face = null;
   }
   if (!cur) return;
-  const p = cur;
-  faceTools(p); // first, because the buttons decide how much room is left for the photo
-  const st = $('#stage').getBoundingClientRect(),
+  if (face && !cur.faces.includes(face)) face = null;
+  faceTools(cur); // first, because the buttons decide how much room is left for the photo
+  under = null;
+  stage();
+}
+function stage() {
+  const p = cur,
+    st = $('#stage').getBoundingClientRect(),
     c = $('#fc'),
     d = Math.min(2, devicePixelRatio || 1);
-  if (st.width < 10) return;
-  const k = Math.min(st.width / p.w, st.height / p.h);
+  if (!p || st.width < 10) return;
+  const k = Math.min(st.width / p.w, st.height / p.h),
+    W = Math.round(p.w * k * d),
+    H = Math.round(p.h * k * d);
   fk = k;
-  c.style.width = p.w * k + 'px';
-  c.style.height = p.h * k + 'px';
-  c.width = Math.round(p.w * k * d);
-  c.height = Math.round(p.h * k * d);
+  if (c.width !== W || c.height !== H) {
+    c.style.width = p.w * k + 'px';
+    c.style.height = p.h * k + 'px';
+    c.width = W;
+    c.height = H;
+    under = null;
+  }
+  if (!under) {
+    under = cv(W, H);
+    drawPhoto(under.getContext('2d'), p, { x: 0, y: 0, w: p.w, h: p.h }, 0, 0, W, H, face);
+  }
   const x = c.getContext('2d');
-  drawPhoto(x, p, { x: 0, y: 0, w: p.w, h: p.h }, 0, 0, c.width, c.height);
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.drawImage(under, 0, 0);
   x.scale(k * d, k * d);
-  x.lineWidth = 2.5 / k;
+  if (face) drawCover(x, p, face);
   for (const f of p.faces) {
     if (f.on && f !== face) continue;
     x.setLineDash(f.on ? [] : [8 / k, 6 / k]);
@@ -1185,6 +1566,10 @@ function faces() {
     }
   }
 }
+function choose(f) {
+  face = f || null;
+  if (f) cur.faces.push(...cur.faces.splice(cur.faces.indexOf(f), 1)); // the chosen one lies on top
+}
 // The small photos, the text and the buttons under the big photo.
 function faceTools(p) {
   $('#strip').replaceChildren(
@@ -1202,30 +1587,82 @@ function faceTools(p) {
   $('#strip .on')?.scrollIntoView({ block: 'nearest', inline: 'center' });
   const on = p.faces.filter((f) => f.on).length,
     off = p.faces.length - on;
-  $('#ftext').textContent =
-    p.state === 'wait'
+  $('#ftext').textContent = face
+    ? 'One finger anywhere moves it. Two fingers make it bigger, smaller or turn it. Tap beside it when it’s good.'
+    : p.state === 'wait'
       ? 'Looking for faces…'
       : !p.faces.length
         ? (p.state === 'failed' ? 'The face finder did not work here. ' : 'No face found. ') +
           'If you see one, tap it to cover it.'
         : (on ? `${on} covered` : 'Nothing covered') +
-          (off ? `, ${off} shown (dashed ring)` : '') +
-          '. Tap a face to switch.';
+          (off ? `, ${off} shown on purpose (dashed ring)` : '') +
+          '. Tap one to change only that one.';
   chips();
 }
+const ownWay = () =>
+  P.filter((p) => p.kind || p.blur).length +
+  P.reduce((a, p) => a + p.faces.filter((f) => f.kind || f.blur).length, 0);
+// One place that changes a cover. Whatever you set by hand on one face or one photo stays the way it is.
+function change(o) {
+  if (face) {
+    Object.assign(face, o);
+    if (o.kind) face.on = true;
+  } else if (scope === 'photo') {
+    Object.assign(cur, o);
+    cur.faces.forEach((f) => Object.keys(o).forEach((k) => (f[k] = null)));
+  } else {
+    Object.assign(cover, o);
+    keep.set('cover', cover);
+  }
+}
 function chips() {
-  const now = oneFace && face ? kindOf(face) : cover.kind,
+  const now = kindOf(scope === 'photo' || face ? cur : {}, face),
     set = (k) => {
-      if (oneFace && face) {
-        face.kind = k;
-        face.on = true;
-      } else {
-        cover.kind = k;
-        P.forEach((p) => p.faces.forEach((f) => (f.kind = null)));
-        keep.set('cover', cover);
-      }
+      change({ kind: k });
+      draw();
+    },
+    ch = (t, on, go, off) =>
+      el('button', { className: 'chip' + (on ? ' on' : ''), textContent: t, onclick: go, disabled: !!off }),
+    then = (f) => () => {
+      f();
       draw();
     };
+  $('#who').replaceChildren(
+    ...(face
+      ? [
+          el('span', { className: 'lab', textContent: 'This one' }),
+          ch('Covered', face.on, then(() => (face.on = true))),
+          ch('Shown', !face.on, then(() => (face.on = false))),
+          ch(
+            'Take away',
+            0,
+            then(() => {
+              cur.faces.splice(cur.faces.indexOf(face), 1);
+              face = null;
+            }),
+          ),
+          ch('Done', 0, then(() => (face = null))),
+        ]
+      : [
+          el('span', { className: 'lab', textContent: 'Change' }),
+          ch('This photo', scope === 'photo', then(() => (scope = 'photo'))),
+          ch('All photos', scope === 'all', then(() => (scope = 'all'))),
+          ...(scope === 'all' && ownWay()
+            ? [
+                ch(
+                  `Also the ${ownWay()} I changed myself`,
+                  0,
+                  then(() =>
+                    P.forEach((p) => {
+                      p.kind = p.blur = null;
+                      p.faces.forEach((f) => (f.kind = f.blur = null));
+                    }),
+                  ),
+                ),
+              ]
+            : []),
+        ]),
+  );
   $('#kinds').replaceChildren(
     ...['🐻', '🦊', '🐰', '🐸', '🦄', '🌻', '❤️', '⭐', '☀️', '🎈'].map((k) =>
       el('button', {
@@ -1234,12 +1671,8 @@ function chips() {
         onclick: () => set(k),
       }),
     ),
-    el('button', {
-      className: 'chip' + (now === 'blur' ? ' on' : ''),
-      textContent: 'Blur',
-      onclick: () => set('blur'),
-    }),
   );
+  $('#kinds').prepend(ch('Blur', now === 'blur', () => set('blur')));
   const f = el('input', { type: 'file', accept: 'image/*' }),
     l = el(own ? 'button' : 'label', {
       className: 'chip' + (now === 'own' ? ' on' : ''),
@@ -1269,112 +1702,1261 @@ function chips() {
       alert('Could not open that picture.');
     }
   };
-  $('#who').replaceChildren(
-    ...[
-      [false, 'All faces'],
-      [true, 'Only this one'],
-    ].map(([v, t]) =>
+  $('#soft').hidden = now !== 'blur';
+  $('#softt').hidden = now !== 'blur';
+  $('#soft').value = 22 - blurOf(scope === 'photo' || face ? cur : {}, face);
+}
+// The middle, the distance and the angle of one or two fingers.
+const hand2 = (at) => {
+  const [p, q] = [...at.values()];
+  return {
+    x: (p[0] + (q?.[0] ?? p[0])) / 2,
+    y: (p[1] + (q?.[1] ?? p[1])) / 2,
+    d: q ? Math.hypot(p[0] - q[0], p[1] - q[1]) : 0,
+    r: q ? Math.atan2(q[1] - p[1], q[0] - p[0]) : 0,
+  };
+};
+{
+  const s = $('#stage'),
+    at = new Map();
+  let g = null, // the start of this movement
+    tap = null,
+    due = 0;
+  const pos = (e) => {
+      const b = $('#fc').getBoundingClientRect();
+      return [(e.clientX - b.left) / fk, (e.clientY - b.top) / fk];
+    },
+    hit = ([x, y]) =>
+      cur.faces
+        .filter((f) => Math.hypot(x - f.x, y - f.y) < Math.max(f.r, 24 / fk))
+        .sort((a, b) => a.r - b.r)[0],
+    begin = () => (g = at.size && face ? { ...hand2(at), f: { ...face } } : null);
+  s.addEventListener('pointerdown', (e) => {
+    if (!cur || at.size > 1) return;
+    s.setPointerCapture(e.pointerId);
+    at.set(e.pointerId, [e.clientX, e.clientY]);
+    const q = pos(e);
+    tap = at.size === 1 ? { q, x: e.clientX, y: e.clientY, f: hit(q) } : null;
+    begin();
+    if (tap && face) {
+      const h = Math.hypot(q[0] - face.x - face.r * 0.707, q[1] - face.y - face.r * 0.707);
+      if (h < 24 / fk && h < Math.hypot(q[0] - face.x, q[1] - face.y)) g.size = 1; // the round handle: size with one finger
+    }
+  });
+  s.addEventListener('pointermove', (e) => {
+    if (!at.has(e.pointerId)) return;
+    if (tap && Math.hypot(e.clientX - tap.x, e.clientY - tap.y) < 8) return;
+    if (tap && !face && tap.f) {
+      choose(tap.f); // dragging a cover that wasn't chosen yet
+      faceTools(cur);
+      under = null;
+      begin();
+    }
+    tap = null;
+    at.set(e.pointerId, [e.clientX, e.clientY]);
+    if (!g || !face) return;
+    const n = hand2(at),
+      big = Math.max(cur.w, cur.h) / 2;
+    if (g.size) {
+      const [x, y] = pos(e);
+      face.r = clamp(Math.hypot(x - face.x, y - face.y), 12, big);
+    } else {
+      face.x = clamp(g.f.x + (n.x - g.x) / fk, 0, cur.w);
+      face.y = clamp(g.f.y + (n.y - g.y) / fk, 0, cur.h);
+      if (g.d && n.d) {
+        face.r = clamp((g.f.r * n.d) / g.d, 12, big);
+        face.a = (g.f.a || 0) + n.r - g.r;
+      }
+    }
+    if (!due)
+      due = requestAnimationFrame(() => {
+        due = 0;
+        stage();
+      });
+  });
+  const up = (e, ok) => {
+    if (!at.delete(e.pointerId)) return;
+    if (tap && ok) {
+      if (tap.f) choose(tap.f);
+      else if (face) face = null;
+      else {
+        const [x, y] = tap.q;
+        if (x >= 0 && y >= 0 && x <= cur.w && y <= cur.h) {
+          const R = cur.faces.map((f) => f.r).sort((a, b) => a - b),
+            f = { x, y, r: R.length ? R[R.length >> 1] : Math.min(cur.w, cur.h) * 0.11, on: true, kind: null };
+          cur.faces.push(f);
+          face = f;
+        }
+      }
+    }
+    tap = null;
+    begin();
+    if (!at.size) draw();
+  };
+  s.addEventListener('pointerup', (e) => up(e, true));
+  s.addEventListener('pointercancel', (e) => up(e, false));
+}
+ // "Report a problem". Keeps a short list of what the app did on this phone, so a bug can be described.
+// Nothing is sent: the page can't connect to anything. You read the report, and you copy it, or you don't.
+//
+// What may be in it is a fixed list of words (STEPS) with a number at most. So there is no place where a photo,
+// a file name, a title you typed or anything about a face could slip in. Error texts go through tidy() first.
+
+const VERSION = '1.2';
+const PAGE = 'https://github.com/AskewMisins/photo-board';
+const STEPS = {
+  start: 'app started',
+  add: '# photos added',
+  bad: 'photo could not be opened, trying again',
+  gone: 'photo could not be opened',
+  seek: 'face finder failed on a photo',
+  ready: 'all photos ready after # s',
+  pick: 'opened the picker',
+  photos: 'opened Photos',
+  faces: 'opened Faces',
+  look: 'opened Look',
+  save: 'opened Save',
+  made: 'pictures made in # s',
+  put: '# pictures saved',
+  full: 'the phone refused to save a picture',
+  back: 'back in the app',
+  away: 'left the app',
+  killed: 'the app stopped while it was open',
+  error: 'error',
+};
+const WEEK = 7 * 864e5;
+// Takes everything out of an error text that could say something about you: addresses, names in quotes, files, long codes.
+const tidy = (t) =>
+  String(t ?? '')
+    .replace(/\b(?:https?|content|file|blob|data|wss?):\S*/gi, '(address)')
+    .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, '(mail address)')
+    .replace(/(["'`“‘„«])(?:(?!["'`”’“»]).){1,300}["'`”’“»]/g, '(text)')
+    .replace(/(?:[A-Za-z]:)?(?:[\\/][^\s\\/:]+){2,}/g, '(file)')
+    .replace(/\S+\.(?:jpe?g|png|heic|heif|webp|gif|mp4|mov|dng|avif)\b/gi, '(file)')
+    .replace(/\b\d{1,3}(?:\.\d{1,3}){3}\b|\b(?:[0-9a-f]{0,4}:){3,}[0-9a-f]{0,4}\b/gi, '(address)')
+    .replace(/[A-Za-z0-9_\-+/=]{24,}/g, '(code)')
+    .replace(/\s+/g, ' ')
+    .slice(0, 200);
+// Where in the program it went wrong: only the function names and line numbers.
+const place_ = (stack) =>
+  [...String(stack ?? '').matchAll(/at (?:async )?([\w.$<>]+)?[^\n]*?:(\d+):(\d+)\)?/g)]
+    .slice(0, 4)
+    .map((m) => `${(m[1] || 'page').slice(0, 40)}:${m[2]}:${m[3]}`)
+    .join(' < ');
+const trail = {
+  get() {
+    try {
+      const l = JSON.parse(localStorage.getItem('photoboard.trail')) || [];
+      return l.filter((s) => Array.isArray(s) && s[0] > Date.now() - WEEK && STEPS[s[1]]);
+    } catch {
+      return [];
+    }
+  },
+  set(l) {
+    try {
+      localStorage.setItem('photoboard.trail', JSON.stringify(l.slice(-60)));
+    } catch {} // no room: then there is no report, the app goes on
+  },
+};
+function step(what, n, text) {
+  const l = trail.get(),
+    s = [Date.now(), what];
+  if (Number.isFinite(n) || text) s.push(Number.isFinite(n) ? Math.round(n) : null);
+  if (text) s.push(text);
+  trail.set([...l, s]);
+}
+let told = 0; // a mistake that repeats itself must not push everything else out of the list
+function oops(e, stack) {
+  if (told++ > 8) return;
+  const at = place_(stack);
+  step('error', NaN, tidy(e) + (at ? ` (${at})` : ''));
+}
+addEventListener('error', (e) => e.message && oops(e.message, e.error?.stack));
+addEventListener('unhandledrejection', (e) => oops(e.reason?.message ?? e.reason, e.reason?.stack));
+
+// "Open" is written down while photos are on the screen. Still there at the next start = the app was stopped in the middle.
+const alive = (on) => {
+  try {
+    if (on) localStorage.setItem('photoboard.open', Date.now());
+    else localStorage.removeItem('photoboard.open');
+  } catch {}
+};
+let stopped = false;
+try {
+  stopped = Number(localStorage.getItem('photoboard.open')) > Date.now() - WEEK;
+} catch {}
+if (stopped) step('killed');
+alive(false);
+step('start');
+document.addEventListener('visibilitychange', () => {
+  const on = document.visibilityState === 'visible';
+  if (P.length) step(on ? 'back' : 'away');
+  alive(on && P.length > 0);
+});
+addEventListener('pagehide', () => alive(false));
+
+const ago = (ms) => {
+  const s = Math.max(0, Math.round(ms / 1000));
+  if (s < 60) return `${s} s`;
+  if (s < 3600) return `${Math.floor(s / 60)} min ${s % 60} s`;
+  return s < 172800 ? `${Math.floor(s / 3600)} h ${Math.floor((s % 3600) / 60)} min` : `${Math.floor(s / 86400)} days`;
+};
+function report() {
+  const l = trail.get(),
+    now = Date.now(),
+    web = navigator.userAgent.match(/(?:Chrome|Firefox|Version)\/[\d]+/)?.[0] || 'unknown';
+  let phone = '';
+  try {
+    phone = window.Phone?.facts?.() || ''; // the Android app: phone, Android, memory, why it was closed
+  } catch {}
+  return [
+    `Photo board ${VERSION} (${window.Phone ? 'Android app' : 'web page'})`,
+    ...(phone ? phone.trim().split('\n') : [`System: ${navigator.userAgent.match(/Android|iPhone|iPad|Windows|Mac OS|Linux/)?.[0] || 'unknown'}`]),
+    `Web engine: ${web}`,
+    `Screen: ${innerWidth} x ${innerHeight}, ${devicePixelRatio.toFixed(1)}`,
+    `Photos open now: ${P.length}`,
+    '',
+    'What happened, and how long ago:',
+    ...(l.length
+      ? l.map(
+          ([t, w, n, text]) =>
+            `- ${ago(now - t)}: ${STEPS[w].replace('#', n ?? '?')}${text ? `: ${text}` : ''}`,
+        )
+      : ['- nothing yet']),
+  ].join('\n');
+}
+const open_ = (u) => (e) => {
+  if (window.Phone?.open) {
+    e.preventDefault();
+    Phone.open(u); // the app can't go online itself, so your browser opens the page
+  }
+};
+const out_ = (text, u) =>
+  el('a', { href: PAGE + u, target: '_blank', rel: 'noopener noreferrer', textContent: text, onclick: open_(u) });
+// The small grey lines at the bottom of the first page.
+function foot() {
+  const f = $('#foot');
+  if (f.children.length) return;
+  f.append(
+    out_(`Photo board ${VERSION} · Look for a new version`, '/releases/latest'),
+    el('button', { textContent: 'Report a problem', onclick: () => toReport() }),
+  );
+}
+// Once after the app was stopped in the middle, for example because the memory was full.
+function stopLine() {
+  const s = $('#stop');
+  s.hidden = !stopped;
+  if (!stopped || s.children.length) return;
+  s.append(
+    'Photo board stopped last time.',
+    el('button', { textContent: 'See the report', onclick: () => toReport() }),
+    el('button', {
+      textContent: 'Not now',
+      onclick: () => {
+        stopped = false;
+        draw();
+      },
+    }),
+  );
+}
+function toReport() {
+  tab = 'report';
+  stopped = false;
+  draw();
+}
+function reportPage() {
+  const text = report(),
+    copy = el('button', { className: 'btn main', textContent: 'Copy' });
+  copy.onclick = async () => {
+    let ok = true;
+    try {
+      if (window.Phone?.copy) Phone.copy(text);
+      else await navigator.clipboard.writeText(text);
+    } catch {
+      getSelection().selectAllChildren($('#rep pre'));
+      ok = document.execCommand('copy');
+    }
+    say(ok ? 'Copied' : 'Select the text and copy it yourself');
+  };
+  $('#rep').replaceChildren(
+    el('h2', { textContent: 'Report a problem' }),
+    el('p', {}, el('b', { textContent: 'I can’t see this unless you send it to me.' }), ' Read it first, then copy it.'),
+    el('pre', { textContent: text, tabIndex: 0 }),
+    el('p', {
+      className: 'dim',
+      textContent: 'There are no photos in it, no file names, no titles you typed and nothing about faces.',
+    }),
+    el(
+      'div',
+      { className: 'acts' },
+      copy,
+      Object.assign(out_('Open GitHub', '/issues/new'), { className: 'btn' }),
       el('button', {
-        className: 'chip' + (oneFace === v ? ' on' : ''),
-        textContent: t,
-        disabled: v && !face,
+        className: 'btn',
+        textContent: 'Clear',
         onclick: () => {
-          oneFace = v;
-          draw();
+          trail.set([]);
+          try {
+            window.Phone?.forget?.();
+          } catch {}
+          reportPage();
         },
       }),
     ),
-    ...(face
-      ? [
-          el('button', {
-            className: 'chip',
-            textContent: 'Remove',
-            onclick: () => {
-              cur.faces.splice(cur.faces.indexOf(face), 1);
-              face = null;
-              oneFace = false;
-              draw();
-            },
-          }),
-        ]
-      : []),
+    el(
+      'p',
+      { className: 'dim' },
+      'Paste it on GitHub and write what you were doing. Bug reports on GitHub are public. Found a security problem? Use the ',
+      out_('private form', '/security/advisories/new'),
+      ' instead. Want credit for finding it? Say so, and your name goes in the list of changes.',
+    ),
+    el('p', { className: 'dim', textContent: 'The list stays on this phone and forgets everything after 7 days.' }),
   );
-  $('#soft').hidden = now !== 'blur';
-  $('#softt').hidden = now !== 'blur';
+}
+ // Looking at a photo big, moving it in its frame, and the app's own photo picker.
+// The picker only exists in the Android app: a web page never gets to see which photos are on a phone.
+
+/* ── big: swipe, zoom, crop ────────────────────────────── */
+// vw is what is open now: {n, i, draw(i), foot(i)} for looking, {p, ...} for moving a photo in its frame.
+let vw = null;
+function closeTop() {
+  if (vw) {
+    vw = null;
+    $('#view').hidden = true;
+    draw();
+    return true;
+  }
+  if (!$('#lib').hidden) {
+    $('#lib').hidden = true;
+    return true;
+  }
+  return false;
+}
+const btn = (t, on, go, main) =>
+  el('button', { className: main ? 'btn main' : 'chip' + (on ? ' on' : ''), textContent: t, onclick: go });
+// n photos, one at a time. pic(i) gives a picture or a canvas, foot(i) the buttons under it.
+function openView(n, i, pic, foot, title) {
+  vw = { n, i, pic, foot, title, z: 1, x: 0, y: 0 };
+  $('#view').hidden = false;
+  turnTo(i);
+}
+function turnTo(i) {
+  Object.assign(vw, { i, z: 1, x: 0, y: 0, node: vw.pic(i) });
+  $('#va').replaceChildren(vw.node);
+  viewFoot();
+  shift();
+}
+function viewFoot() {
+  $('#vt').textContent = vw.title ? vw.title(vw.i) : `${vw.i + 1} of ${vw.n}`;
+  $('#vb').replaceChildren(...vw.foot(vw.i));
+}
+const shift = () => (vw.node.style.transform = `translate(${vw.x}px,${vw.y}px) scale(${vw.z})`);
+// A photo that is already on the board, with its covers on.
+function showPhoto(i) {
+  openView(
+    P.length,
+    i,
+    (i) => {
+      const p = P[i],
+        k = Math.min(1, 1600 / Math.max(p.w, p.h)),
+        c = cv(p.w * k, p.h * k);
+      drawPhoto(c.getContext('2d'), p, { x: 0, y: 0, w: p.w, h: p.h }, 0, 0, c.width, c.height);
+      return c;
+    },
+    (i) => [
+      btn('Faces', 0, () => {
+        cur = P[i];
+        face = null;
+        tab = 'faces';
+        closeTop();
+      }),
+      ...(L.mode === 'photos' ? [] : [btn('Move in frame', 0, () => cropPhoto(P[i]))]),
+      btn('Take out', 0, () => {
+        const id = P[i].id;
+        P.splice(i, 1);
+        items.delete(id);
+        layout();
+        if (!P.length) return closeTop();
+        vw.n = P.length;
+        turnTo(Math.min(i, P.length - 1));
+      }),
+    ],
+  );
+}
+// The frame stands still, the photo moves under it.
+function cropPhoto(p) {
+  vw = { p };
+  const c = el('canvas');
+  $('#view').hidden = false;
+  $('#vt').textContent = 'Move the photo in its frame';
+  $('#va').replaceChildren(c);
+  vw.c = c;
+  vw.old = p.crop;
+  cropFoot();
+  cropDraw();
+}
+function cropFoot() {
+  const p = vw.p,
+    set = (f) => () => {
+      f();
+      cropFoot();
+      cropDraw();
+    };
+  $('#vb').replaceChildren(
+    btn('Whole photo', whole(p), set(() => ((p.whole = !whole(p)), delete p.crop))),
+    btn('Put back', 0, set(() => (delete p.crop, delete p.whole))),
+    btn('Done', 0, () => closeTop(), true),
+  );
+}
+function cropDraw() {
+  const { p, c } = vw,
+    b = $('#va').getBoundingClientRect(),
+    d = Math.min(2, devicePixelRatio || 1),
+    f = form(p, 500),
+    a = f.pw / f.ph,
+    w = Math.min(b.width * 0.86, b.height * 0.84 * a),
+    h = w / a,
+    X = (b.width - w) / 2,
+    Y = (b.height - h) / 2,
+    s = cropTo(p, a),
+    k = w / s.w;
+  Object.assign(vw, { a, w, h, X: X + b.left, Y: Y + b.top, k, s });
+  c.style.width = b.width + 'px';
+  c.style.height = b.height + 'px';
+  c.width = b.width * d;
+  c.height = b.height * d;
+  const x = c.getContext('2d');
+  x.scale(d, d);
+  drawPhoto(x, p, { x: 0, y: 0, w: p.w, h: p.h }, X - s.x * k, Y - s.y * k, p.w * k, p.h * k);
+  x.fillStyle = '#000b';
+  x.beginPath();
+  x.rect(0, 0, b.width, b.height);
+  x.rect(X, Y, w, h);
+  x.fill('evenodd');
+  x.strokeStyle = '#fff';
+  x.lineWidth = 2;
+  x.strokeRect(X, Y, w, h);
+  x.lineWidth = 1;
+  x.strokeStyle = '#ffffff55';
+  for (const t of [1 / 3, 2 / 3]) {
+    x.strokeRect(X + w * t, Y, 0, h);
+    x.strokeRect(X, Y + h * t, w, 0);
+  }
 }
 {
-  const c = $('#fc');
-  let g = null;
-  const pos = (e) => {
-    const b = c.getBoundingClientRect();
-    return [(e.clientX - b.left) / fk, (e.clientY - b.top) / fk];
-  };
-  c.addEventListener('pointerdown', (e) => {
-    if (!cur || g) return;
-    const [x, y] = pos(e);
-    c.setPointerCapture(e.pointerId);
-    const m = 24 / fk;
-    const hd = face && Math.hypot(x - face.x - face.r * 0.707, y - face.y - face.r * 0.707);
-    if (face && hd < m && hd < Math.hypot(x - face.x, y - face.y)) return (g = { f: face, size: 1, x, y });
-    const f = cur.faces
-      .filter((f) => Math.hypot(x - f.x, y - f.y) < Math.max(f.r, m))
-      .sort((a, b) => a.r - b.r)[0];
-    g = { f, x, y, ox: f?.x, oy: f?.y };
+  const a = $('#va'),
+    at = new Map();
+  let g = null,
+    tapAt = 0,
+    due = 0;
+  const begin = () =>
+    (g = at.size && vw ? { ...hand2(at), v: { ...vw }, moved: g?.moved && at.size, many: at.size > 1 } : null);
+  a.addEventListener('pointerdown', (e) => {
+    if (!vw || at.size > 1) return;
+    a.setPointerCapture(e.pointerId);
+    at.set(e.pointerId, [e.clientX, e.clientY]);
+    begin();
   });
-  c.addEventListener('pointermove', (e) => {
-    if (!g) return;
-    const [x, y] = pos(e);
-    if (!g.moved && Math.hypot(x - g.x, y - g.y) * fk < 8) return;
-    g.moved = 1;
-    if (!g.f) return;
-    face = g.f;
-    if (g.size) g.f.r = clamp(Math.hypot(x - g.f.x, y - g.f.y), 12, Math.max(cur.w, cur.h) / 2);
-    else {
-      g.f.x = clamp(g.ox + x - g.x, 0, cur.w);
-      g.f.y = clamp(g.oy + y - g.y, 0, cur.h);
+  a.addEventListener('pointermove', (e) => {
+    if (!at.has(e.pointerId) || !g || !vw) return;
+    at.set(e.pointerId, [e.clientX, e.clientY]);
+    const n = hand2(at),
+      o = g.v,
+      by = g.d && n.d ? n.d / g.d : 1;
+    if (Math.hypot(n.x - g.x, n.y - g.y) > 8 || by !== 1) g.moved = 1;
+    if (vw.p) {
+      const p = vw.p,
+        base = cropTo({ ...p, crop: null }, o.a, true),
+        z = clamp(((base.w / o.s.w) * by), 1, 6),
+        k = o.w / (base.w / z), // what lies under the fingers stays under them
+        sx = o.s.x + (g.x - o.X) / o.k - (n.x - o.X) / k,
+        sy = o.s.y + (g.y - o.Y) / o.k - (n.y - o.Y) / k;
+      p.crop = { z, x: (sx + base.w / z / 2) / p.w, y: (sy + base.h / z / 2) / p.h };
+      const s = cropTo(p, o.a);
+      p.crop.x = (s.x + s.w / 2) / p.w;
+      p.crop.y = (s.y + s.h / 2) / p.h;
+      due ||= requestAnimationFrame(() => {
+        due = 0;
+        if (vw?.p) cropDraw();
+      });
+      return;
     }
-    draw();
+    const b = a.getBoundingClientRect(),
+      cx = b.left + b.width / 2,
+      cy = b.top + b.height / 2;
+    vw.z = clamp(o.z * by, 1, 6);
+    const q = vw.z / o.z;
+    vw.x = n.x - cx - (g.x - cx - o.x) * q;
+    vw.y = n.y - cy - (g.y - cy - o.y) * q;
+    if (vw.z === 1) vw.y = 0;
+    shift();
   });
-  c.addEventListener('pointerup', () => {
-    if (!g) return;
-    if (!g.moved && !g.size) {
-      if (g.f) {
-        g.f.on = !g.f.on;
-        face = g.f;
-      } else {
-        const F = P.flatMap((p) => (p === cur ? p.faces : []));
-        face = {
-          x: g.x,
-          y: g.y,
-          r: F.length
-            ? F.map((f) => f.r).sort((a, b) => a - b)[F.length >> 1]
-            : Math.min(cur.w, cur.h) * 0.11,
-          on: true,
-          kind: null,
-        };
-        cur.faces.push(face);
-      }
-    }
+  const up = (e) => {
+    if (!at.delete(e.pointerId) || !vw) return;
+    if (vw.p || at.size) return begin();
+    const was = g;
     g = null;
-    draw();
-  });
-  c.addEventListener('pointercancel', () => (g = null));
+    if (!was) return;
+    if (!was.moved) {
+      if (Date.now() - tapAt < 320) {
+        const on = vw.z > 1;
+        Object.assign(vw, { z: on ? 1 : 2.6, x: 0, y: 0 });
+        tapAt = 0;
+      } else tapAt = Date.now();
+    } else if (vw.z <= 1.02) {
+      const to = vw.i + (vw.x < -60 ? 1 : vw.x > 60 ? -1 : 0);
+      if (!was.many && to !== vw.i && to >= 0 && to < vw.n) return turnTo(to);
+      Object.assign(vw, { z: 1, x: 0, y: 0 });
+    }
+    shift();
+  };
+  a.addEventListener('pointerup', up);
+  a.addEventListener('pointercancel', up);
+  $('#vx').onclick = () => closeTop();
 }
+
+/* ── the photos on the phone ───────────────────────────── */
+// The app gives a list of [number, day, album]; pictures come one by one as they scroll into view.
+const lib = { all: [], show: [], names: [], on: [], album: -1, state: '' };
+function openLibrary() {
+  step('pick');
+  $('#lib').hidden = false;
+  lib.on = [];
+  if (!lib.all.length) $('#lm').replaceChildren(el('p', { className: 'empty dim', textContent: 'Opening…' }));
+  libraryFoot();
+  Phone.library();
+}
+// Called by the app. state: all, some (you chose a few), none (not asked yet), no (Android won't ask again).
+function libraryIs(d) {
+  Object.assign(lib, { state: d.state, names: d.names || [], all: d.photos || [] });
+  if (lib.album >= lib.names.length) lib.album = -1;
+  if (d.state === 'none' || d.state === 'no') return libraryAsk(d.state === 'no');
+  libraryShow();
+}
+function libraryAsk(no) {
+  $('#ls').replaceChildren();
+  $('#lb').replaceChildren();
+  $('#lm').replaceChildren(
+    el(
+      'div',
+      { className: 'empty' },
+      el('h2', { textContent: 'See your own photos here?' }),
+      el('p', {
+        className: 'dim',
+        textContent:
+          'Then you can hold a photo to see it big, compare and pick by month. Android asks you once. This app has no internet permission, so it can’t send a photo anywhere.',
+      }),
+      el(
+        'div',
+        { className: 'acts' },
+        btn(no ? 'Open the settings' : 'Show my photos', 0, () => (no ? Phone.settings() : Phone.allow()), true),
+        el('button', {
+          className: 'btn',
+          textContent: 'Use Android’s picker',
+          onclick: () => {
+            closeTop();
+            Phone.pick();
+          },
+        }),
+      ),
+    ),
+  );
+}
+const libMonth = (t) => {
+  const d = new Date(t);
+  return `${MONTHS[d.getMonth()]} ${d.getFullYear()}`;
+};
+let watch_ = null;
+function libraryShow() {
+  const own = lib.names.indexOf('Photo board');
+  lib.show = lib.all.filter((q) => (lib.album < 0 ? q[2] !== own : q[2] === lib.album));
+  const sel = el('select', { className: 'chip', title: 'Album' }, new Option('All photos', -1));
+  lib.names.forEach((n, i) => sel.append(new Option(n, i, false, i === lib.album)));
+  sel.onchange = () => {
+    lib.album = +sel.value;
+    libraryShow();
+  };
+  const G = [];
+  lib.show.forEach((q, i) => {
+    const m = libMonth(q[1]);
+    if (G.at(-1)?.m !== m) G.push({ m, from: i, n: 0 });
+    G.at(-1).n++;
+  });
+  lib.months = G;
+  $('#ls').replaceChildren(
+    sel,
+    ...(lib.state === 'some' ? [btn('Choose which ones', 0, () => Phone.allow())] : []),
+    ...G.map((g) => {
+      g.chip = btn(g.m.replace(/^(...)\S*/, '$1'), 0, () => {
+        g.box.scrollIntoView({ block: 'start' });
+      });
+      return g.chip;
+    }),
+  );
+  const M = $('#lm'),
+    cell = (M.clientWidth - 8 - 9) / 4;
+  watch_?.disconnect();
+  watch_ = new IntersectionObserver(
+    (E) => {
+      for (const e of E) {
+        const g = e.target.g;
+        if (e.isIntersecting && !g.full) {
+          g.full = 1;
+          g.grid.replaceChildren(...Array.from({ length: g.n }, (_, k) => libTile(g.from + k)));
+        } else if (!e.isIntersecting && g.full) {
+          g.full = 0;
+          g.grid.replaceChildren();
+        }
+      }
+    },
+    { root: M, rootMargin: '900px 0px' },
+  );
+  M.replaceChildren(
+    ...G.map((g) => {
+      g.grid = el('div', { className: 'lg' });
+      const rows = Math.ceil(g.n / 4);
+      g.grid.style.height = rows * cell + (rows - 1) * 3 + 'px';
+      g.box = el('div', { className: 'mo' }, el('h3', {}, g.m), g.grid);
+      g.box.g = g;
+      return g.box;
+    }),
+    ...(G.length ? [] : [el('p', { className: 'empty dim', textContent: 'No photos here.' })]),
+  );
+  M.scrollTop = 0;
+  G.forEach((g) => watch_.observe(g.box));
+  libraryFoot();
+}
+function libTile(i) {
+  const id = lib.show[i][0],
+    b = el('button', { className: 'lt' }, el('img', { src: '/thumb/' + id, loading: 'lazy', alt: '' }), el('b'));
+  b.i = i;
+  libMark(b);
+  return b;
+}
+function libMark(b) {
+  const id = lib.show[b.i][0],
+    k = lib.on.indexOf(id);
+  b.classList.toggle('on', k >= 0);
+  b.classList.toggle('in', P.some((p) => p.lib === id));
+  b.children[1].textContent = k >= 0 ? k + 1 : '';
+}
+function libPick(id) {
+  const k = lib.on.indexOf(id);
+  if (k >= 0) lib.on.splice(k, 1);
+  else if (P.length + lib.on.length >= MAX) return alert(MAX + ' photos is the most at a time.');
+  else lib.on.push(id);
+  document.querySelectorAll('.lt').forEach(libMark);
+  libraryFoot();
+}
+function libraryFoot() {
+  const n = lib.on.length,
+    has = new Set(lib.on);
+  (lib.months || []).forEach((g) => {
+    let k = 0;
+    if (n) for (let i = g.from; i < g.from + g.n; i++) if (has.has(lib.show[i]?.[0])) k++;
+    g.chip.textContent = g.m.replace(/^(...)\S*/, '$1') + (k ? ` · ${k}` : '');
+    g.chip.classList.toggle('on', k > 0);
+  });
+  const add = btn(n ? `Add ${n}` : 'Tap to pick, hold to see it big', 0, libraryTake, true);
+  add.disabled = !n;
+  $('#lb').replaceChildren(add, ...(n ? [btn('Clear', 0, () => ((lib.on = []), libPickNone()))] : []));
+}
+const libPickNone = () => {
+  document.querySelectorAll('.lt').forEach(libMark);
+  libraryFoot();
+};
+function libraryTake() {
+  const l = lib.on;
+  lib.on = [];
+  $('#lib').hidden = true;
+  Phone.take(l.join());
+}
+// Big, with a swipe to the next one: for ten nearly the same photos.
+function libBig(i) {
+  openView(
+    lib.show.length,
+    i,
+    (i) => el('img', { src: '/big/' + lib.show[i][0], alt: '', draggable: false }),
+    (i) => {
+      const id = lib.show[i][0],
+        on = lib.on.includes(id);
+      return [
+        btn(on ? 'Picked. Take it off' : 'Pick this one', 0, () => {
+          libPick(id);
+          viewFoot();
+        }, !on),
+        el('span', { className: 'dim', textContent: lib.on.length ? `${lib.on.length} picked` : '' }),
+      ];
+    },
+    (i) => new Date(lib.show[i][1]).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }),
+  );
+}
+{
+  const m = $('#lm');
+  let t = 0,
+    held = 0,
+    from = null;
+  const stop = () => clearTimeout(t);
+  m.addEventListener('pointerdown', (e) => {
+    const b = e.target.closest('.lt');
+    held = 0;
+    from = [e.clientX, e.clientY];
+    stop();
+    if (b)
+      t = setTimeout(() => {
+        held = 1;
+        navigator.vibrate?.(20);
+        libBig(b.i);
+      }, 330);
+  });
+  m.addEventListener('pointermove', (e) => {
+    if (from && Math.hypot(e.clientX - from[0], e.clientY - from[1]) > 10) stop();
+  });
+  for (const n of ['pointerup', 'pointercancel', 'scroll']) m.addEventListener(n, stop, true);
+  m.addEventListener('contextmenu', (e) => e.preventDefault());
+  m.addEventListener('click', (e) => {
+    const b = e.target.closest('.lt');
+    if (b && !held) libPick(lib.show[b.i][0]);
+    held = 0;
+  });
+  $('#lx').onclick = () => closeTop();
+}
+// The day a photo was taken, and which one it was in the picker. For photos that come through the app.
+function about(n) {
+  const [d, id] = (window.Phone?.about?.(n) || '').split(',');
+  return { date: +d || 0, lib: +id || undefined };
+}
+ // More backgrounds. Each one paints slide k of the board. Everything uses the place on the whole board and the
+// same dice every time, so a star or a leaf on the edge continues on the next slide.
+const across = (k, r, n, room, f) => {
+  // n things per slide, each with its own dice; the ones of the neighbours come along when they reach over the edge
+  for (let s = k - 1; s <= k + 1; s++) {
+    if (s < 0) continue;
+    const q = rnd(r + s * 977);
+    for (let i = 0; i < n; i++) {
+      const u = s * SW + q() * SW,
+        v = q() * L.shape,
+        a = q(),
+        b = q(),
+        c = q();
+      if (u > k * SW - room && u < (k + 1) * SW + room) f(u, v, a, b, c, i);
+    }
+  }
+};
+const falling = (x, X, H, ...stops) => {
+  const g = x.createLinearGradient(0, 0, 0, H);
+  stops.forEach((c, i) => g.addColorStop(i / (stops.length - 1), c));
+  x.fillStyle = g;
+  x.fillRect(X, 0, SW, H);
+};
+const wave = (x, X, y, big, f, q, step = 20) => {
+  for (let u = X - 20; u <= X + SW + 20; u += step)
+    x.lineTo(u, y + Math.sin(u * f + q) * big + Math.sin(u * f * 2.3 + q * 3) * big * 0.35);
+};
+const glow = (x, u, v, R, c, a) => {
+  const g = x.createRadialGradient(u, v, 0, u, v, R);
+  g.addColorStop(0, c);
+  g.addColorStop(1, c.slice(0, 7) + '00');
+  x.globalAlpha = a;
+  x.fillStyle = g;
+  x.fillRect(u - R, v - R, 2 * R, 2 * R);
+  x.globalAlpha = 1;
+};
+const stars = (x, k, n) =>
+  across(k, 41, n, 10, (u, v, a, b) => {
+    x.globalAlpha = 0.25 + b * 0.75;
+    x.fillStyle = a > 0.8 ? '#ffe9c4' : '#ffffff';
+    x.beginPath();
+    x.arc(u, v, a > 0.96 ? 4 : 0.8 + a * 1.8, 0, 7);
+    x.fill();
+    x.globalAlpha = 1;
+  });
+const flake = (x, u, v, R, turn) => {
+  x.save();
+  x.translate(u, v);
+  x.rotate(turn);
+  x.lineWidth = Math.max(1.6, R * 0.07);
+  x.lineCap = 'round';
+  x.beginPath();
+  for (let i = 0; i < 6; i++) {
+    x.rotate(Math.PI / 3);
+    x.moveTo(0, 0);
+    x.lineTo(0, -R);
+    for (const [at, l] of [
+      [0.45, 0.3],
+      [0.72, 0.2],
+    ]) {
+      x.moveTo(-R * l * 0.8, -R * (at + l * 0.75));
+      x.lineTo(0, -R * at);
+      x.lineTo(R * l * 0.8, -R * (at + l * 0.75));
+    }
+  }
+  x.stroke();
+  x.restore();
+};
+const snow = (x, k, X, H, c) => {
+  falling(x, X, H, ...c);
+  across(k, 77, 90, 12, (u, v, a, b) => {
+    x.globalAlpha = 0.15 + b * 0.5;
+    x.fillStyle = '#fff';
+    x.beginPath();
+    x.arc(u, v, 2 + a * 6, 0, 7);
+    x.fill();
+  });
+  x.strokeStyle = '#fff';
+  across(k, 78, 16, 90, (u, v, a, b, t) => {
+    x.globalAlpha = 0.2 + b * 0.4;
+    flake(x, u, v, 24 + a * 58, t * 3);
+  });
+  x.globalAlpha = 1;
+};
+
+const SCENES = {
+  film: {
+    name: 'Film',
+    light: true,
+    paint(x, k, X, H) {
+      x.fillStyle = '#141210';
+      x.fillRect(X, 0, SW, H);
+      x.fillStyle = '#f1ece1';
+      for (const y of [30, H - 78])
+        for (let u = X + 18; u < X + SW; u += 90) {
+          x.beginPath();
+          x.roundRect ? x.roundRect(u, y, 54, 48, 11) : x.rect(u, y, 54, 48);
+          x.fill();
+        }
+      x.fillStyle = '#e39a36';
+      x.font = '600 26px "Barlow Condensed",sans-serif';
+      x.textBaseline = 'middle';
+      for (let i = 0; i < 2; i++) {
+        x.fillText(`${k * 2 + i + 1}`, X + 60 + i * 540, 100);
+        x.fillText(`▸ ${k * 2 + i + 1}A`, X + 330 + i * 540, H - 100);
+      }
+    },
+  },
+  beach: {
+    name: 'Beach',
+    paint(x, k, X, H) {
+      x.fillStyle = x.createPattern(paper('sand'), 'repeat');
+      x.fillRect(X, 0, SW, H);
+      const sea = H * 0.6;
+      for (const [dy, c, a] of [
+        [-52, '#8f7247', 0.28],
+        [-20, '#ffffff', 0.75],
+        [4, '#9fdcd6', 1],
+        [70, '#5cc0c4', 1],
+        [190, '#2f9fb3', 1],
+        [350, '#1c7f9d', 1],
+      ]) {
+        x.globalAlpha = a;
+        x.fillStyle = c;
+        x.beginPath();
+        x.moveTo(X - 20, H + 5);
+        wave(x, X, sea + dy, 34 - dy * 0.04, 0.0042, 1 + dy * 0.004);
+        x.lineTo(X + SW + 20, H + 5);
+        x.fill();
+      }
+      x.strokeStyle = '#ffffff';
+      x.lineCap = 'round';
+      across(k, 55, 46, 130, (u, v, a, b) => {
+        const y = sea + 90 + v * 0.4;
+        if (y > H) return;
+        x.globalAlpha = 0.12 + b * 0.25;
+        x.lineWidth = 2 + a * 4;
+        x.beginPath();
+        x.moveTo(u, y);
+        x.quadraticCurveTo(u + 25 + a * 30, y - 14, u + 50 + a * 60, y);
+        x.stroke();
+      });
+      x.globalAlpha = 1;
+    },
+  },
+  sunset: {
+    name: 'Sunset',
+    light: true,
+    paint(x, k, X, H) {
+      falling(x, X, H, '#2b1d4e', '#6b2f6b', '#c4475d', '#f0803f', '#fdbd59');
+      for (let s = k - 1; s <= k + 1; s++) if (s >= 0 && s % 3 === 1) glow(x, s * SW + 700, H * 0.86, 560, '#fff2b0', 0.75);
+      const r = rnd(9);
+      for (let i = 0; i < 5; i++) {
+        x.fillStyle = ['#7a2f5e', '#5f2657', '#46204c', '#30193d', '#1d1129'][i];
+        x.globalAlpha = i < 4 ? 0.6 : 1;
+        x.beginPath();
+        x.moveTo(X - 20, H + 5);
+        wave(x, X, H * (0.84 + i * 0.035), 44 - i * 4, 0.003 + r() * 0.002, r() * 7);
+        x.lineTo(X + SW + 20, H + 5);
+        x.fill();
+      }
+      x.globalAlpha = 1;
+    },
+  },
+  fire: {
+    name: 'Fireworks',
+    light: true,
+    paint(x, k, X, H) {
+      falling(x, X, H, '#060a1f', '#0d1636', '#1c2350');
+      stars(x, k, 130);
+      const col = ['#ffd166', '#ff5d73', '#5ee0ff', '#b28bff', '#7df0a0', '#ff9f45'];
+      x.lineCap = 'round';
+      across(k, 95, 5, 330, (u, v, a, b, c, i) => {
+        const R = 130 + a * 180,
+          n = 22 + Math.round(b * 14),
+          one = col[(c * 6) | 0],
+          y = 60 + v * 0.86;
+        glow(x, u, y, R * 0.9, one, 0.22);
+        for (let j = 0; j < n; j++) {
+          const t = (j / n) * 6.2832 + c,
+            far = R * (0.82 + ((j * 7 + i) % 5) * 0.045),
+            dx = Math.cos(t),
+            dy = Math.sin(t);
+          x.strokeStyle = one;
+          x.lineWidth = 4;
+          x.globalAlpha = 0.8;
+          x.beginPath();
+          x.moveTo(u + dx * R * 0.25, y + dy * R * 0.25);
+          x.quadraticCurveTo(u + dx * far * 0.7, y + dy * far * 0.7, u + dx * far, y + dy * far + R * 0.1);
+          x.stroke();
+          x.globalAlpha = 1;
+          x.fillStyle = '#fff6d8';
+          x.beginPath();
+          x.arc(u + dx * far, y + dy * far + R * 0.1, 5, 0, 7);
+          x.fill();
+        }
+      });
+    },
+  },
+  night: {
+    name: 'Night sky',
+    light: true,
+    paint(x, k, X, H) {
+      falling(x, X, H, '#0a1030', '#141c48', '#2a2f63');
+      across(k, 61, 7, 420, (u, v, a, b) => glow(x, u, H * 0.25 + v * 0.5, 240 + a * 170, b > 0.5 ? '#7c6fd6' : '#4fa3d9', 0.2));
+      stars(x, k, 320);
+    },
+  },
+  winter: { name: 'Winter', light: true, paint: (x, k, X, H) => snow(x, k, X, H, ['#1d3f63', '#3a6d95', '#86b0c9']) },
+  xmas: { name: 'Christmas', light: true, paint: (x, k, X, H) => snow(x, k, X, H, ['#8c1620', '#6f0f1b', '#4c0a14']) },
+  party: {
+    name: 'Confetti',
+    tape: true,
+    paint(x, k, X, H) {
+      x.fillStyle = '#fbf7ee';
+      x.fillRect(X, 0, SW, H);
+      const col = ['#e63946', '#1d6fb8', '#f4b400', '#17935f', '#8a3ab9', '#f2711c'];
+      across(k, 33, 150, 40, (u, v, a, b, c, i) => {
+        x.save();
+        x.translate(u, v);
+        x.rotate(a * 6.3);
+        x.fillStyle = x.strokeStyle = col[(b * 6) | 0];
+        if (i % 3 === 0) x.fillRect(-13, -6, 26, 12);
+        else if (i % 3 === 1) {
+          x.beginPath();
+          x.arc(0, 0, 5 + c * 6, 0, 7);
+          x.fill();
+        } else {
+          x.lineWidth = 6;
+          x.lineCap = 'round';
+          x.beginPath();
+          x.moveTo(-22, 0);
+          x.bezierCurveTo(-10, -20, 6, 20, 22, 0);
+          x.stroke();
+        }
+        x.restore();
+      });
+    },
+  },
+  chalk: {
+    name: 'Blackboard',
+    light: true,
+    pins: true,
+    paint(x, k, X, H, W) {
+      x.fillStyle = '#26392f';
+      x.fillRect(X, 0, SW, H);
+      x.lineCap = 'round';
+      x.strokeStyle = '#e8f0e6';
+      across(k, 12, 15, 620, (u, v, a, b) => {
+        x.globalAlpha = 0.018 + b * 0.03;
+        x.lineWidth = 40 + a * 90;
+        x.beginPath();
+        x.moveTo(u - 260, v);
+        x.quadraticCurveTo(u, v - 70 + b * 140, u + 260, v + 20);
+        x.stroke();
+      });
+      x.globalAlpha = 1;
+      const wood = (a, b, w, h, down) => {
+        const g = down ? x.createLinearGradient(0, b, 0, b + h) : x.createLinearGradient(a, 0, a + w, 0);
+        g.addColorStop(0, '#a8763f');
+        g.addColorStop(0.5, '#c08d52');
+        g.addColorStop(1, '#7d5429');
+        x.fillStyle = g;
+        x.fillRect(a, b, w, h);
+      };
+      wood(X, 0, SW, 30, true);
+      wood(X, H - 38, SW, 38, true);
+      wood(0, 0, 30, H);
+      wood(W - 30, 0, 30, H);
+    },
+  },
+  notebook: {
+    name: 'Notebook',
+    tape: true,
+    paint(x, k, X, H) {
+      x.fillStyle = '#f8f6ef';
+      x.fillRect(X, 0, SW, H);
+      x.fillStyle = '#7fa3c9';
+      x.globalAlpha = 0.45;
+      for (let u = X; u < X + SW; u += 45) x.fillRect(u, 0, 2, H);
+      for (let v = 40; v < H; v += 45) x.fillRect(X, v, SW, 2);
+      x.globalAlpha = 1;
+      x.fillStyle = '#d5525a';
+      x.fillRect(X, 128, SW, 4);
+      x.fillStyle = '#00000014';
+      if (k) x.fillRect(X, 0, 5, H); // the fold between two pages
+    },
+  },
+  marble: {
+    name: 'Marble',
+    tape: true,
+    paint(x, k, X, H) {
+      x.fillStyle = '#eeedeb';
+      x.fillRect(X, 0, SW, H);
+      across(k, 19, 8, 430, (u, v, a, b) => glow(x, u, v, 200 + a * 220, b > 0.5 ? '#c9c8c8' : '#ffffff', 0.5));
+      const r = rnd(14);
+      for (let i = 0; i < 13; i++) {
+        const c = i * 320 - 900,
+          lean = 0.5 + r() * 0.5,
+          q = r() * 7,
+          thick = 1.5 + r() * 6,
+          a = 0.12 + r() * 0.3;
+        // the pattern comes back every four slides
+        for (let s = Math.floor(k / 4) * 4160 - 4160; s <= X + SW; s += 4160)
+          for (const [w, o] of [
+            [thick * 5, a * 0.2],
+            [thick, a],
+          ]) {
+            x.strokeStyle = '#70706f';
+            x.lineWidth = w;
+            x.globalAlpha = o;
+            x.beginPath();
+            for (let v = -20; v <= H + 20; v += 24) x.lineTo(s + c + v * lean + Math.sin(v * 0.011 + q) * 46 + Math.sin(v * 0.037 + q * 2) * 15, v);
+            x.stroke();
+          }
+      }
+      x.globalAlpha = 1;
+    },
+  },
+  jungle: {
+    name: 'Jungle',
+    light: true,
+    paint(x, k, X, H) {
+      falling(x, X, H, '#0f2a1f', '#143a2a', '#0c241b');
+      across(k, 27, 46, 300, (u, v, a, b, c) => {
+        const R = 130 + a * 170;
+        x.save();
+        x.translate(u, v);
+        x.rotate(c * 6.3);
+        x.fillStyle = ['#1f5a3c', '#2b7048', '#17492f', '#3c8a55', '#235f4a'][(b * 5) | 0];
+        x.shadowColor = '#0006';
+        x.shadowBlur = 12;
+        x.beginPath();
+        x.moveTo(0, 0);
+        x.bezierCurveTo(R * 0.3, -R * 0.42, R * 0.8, -R * 0.3, R, 0);
+        x.bezierCurveTo(R * 0.8, R * 0.3, R * 0.3, R * 0.42, 0, 0);
+        x.fill();
+        x.shadowColor = '#0000';
+        x.strokeStyle = '#ffffff22';
+        x.lineWidth = 3;
+        x.beginPath();
+        x.moveTo(0, 0);
+        x.lineTo(R * 0.96, 0);
+        for (let j = 1; j < 6; j++)
+          for (const z of [-1, 1]) {
+            x.moveTo((R * j) / 7, 0);
+            x.lineTo((R * j) / 7 + R * 0.14, z * R * 0.17);
+          }
+        x.stroke();
+        x.restore();
+      });
+    },
+  },
+  map: {
+    name: 'Trail map',
+    tape: true,
+    paint(x, k, X, H) {
+      x.fillStyle = '#e4e6cf';
+      x.fillRect(X, 0, SW, H);
+      across(k, 71, 3, 640, (u, v, a, b, c, i) => {
+        const q = c * 7,
+          ring = (R) => {
+            x.beginPath();
+            for (let t = 0; t <= 6.3; t += 0.1) {
+              const m = R * (1 + Math.sin(t * 2 + q) * 0.16 + Math.sin(t * 3 + q * 2) * 0.09);
+              x.lineTo(u + Math.cos(t) * m * 1.25, v + Math.sin(t) * m);
+            }
+            x.closePath();
+          };
+        x.fillStyle = i ? '#bcd0a0' : '#a9cfe0';
+        x.globalAlpha = 0.55;
+        ring(i ? 330 : 190);
+        x.fill();
+        x.strokeStyle = i ? '#a07a45' : '#4c8fb0';
+        for (let j = 1; j < (i ? 10 : 4); j++) {
+          x.lineWidth = j % 5 ? 2.5 : 5;
+          x.globalAlpha = 0.45;
+          ring(j * (i ? 40 : 48));
+          x.stroke();
+        }
+      });
+      x.globalAlpha = 0.85;
+      x.strokeStyle = '#cf3b2e';
+      x.lineWidth = 9;
+      x.lineCap = 'round';
+      x.setLineDash([30, 24]);
+      x.lineDashOffset = 0;
+      x.beginPath();
+      // always from the very start, so the dashes meet on the edge of a slide
+      for (let u = 0; u <= X + SW + 40; u += 20) x.lineTo(u, H * 0.5 + Math.sin(u * 0.0035) * H * 0.2 + Math.sin(u * 0.009) * 60);
+      x.stroke();
+      x.setLineDash([]);
+      x.globalAlpha = 1;
+    },
+  },
+};
  /* ── the board ─────────────────────────────────────────── */
 // Measures on the board: one slide is 1080 wide, L.shape high; photo i has a middle (x, y), a width w and a tilt.
-const ratio = (p) => clamp(p.w / p.h, 0.7, 1.5);
+// A frame normally cuts a little off. "Whole photo" gives the frame the shape of the photo instead, and that
+// happens by itself when a head would be cut off.
+const usual = (p) => (L.frame === 'polaroid' ? 1 : clamp(p.w / p.h, 0.7, 1.5)),
+  whole = (p) => p.whole ?? !headsFit(p, usual(p)),
+  ratio = (p) => (whole(p) ? clamp(p.w / p.h, 0.45, 2.4) : usual(p));
 function form(p, w) {
-  if (L.frame === 'polaroid') return { W: w, H: w * 1.2, b: w * 0.06, pw: w * 0.88, ph: w * 0.88 };
-  const a = ratio(p),
-    k = L.mode === 'single' ? 1 : Math.sqrt(a) * 0.98,
+  const a = ratio(p);
+  if (L.frame === 'polaroid') {
+    const s = w * 0.88,
+      ph = a < 1 ? s * 1.12 : s / a,
+      pw = a < 1 ? ph * a : s,
+      b = w * 0.06;
+    return { W: pw + 2 * b, H: ph + w * 0.32 - (a === 1 ? 0 : w * 0.02), b, pw, ph };
+  }
+  const k = L.mode === 'single' ? 1 : Math.sqrt(a) * 0.98,
     pw = w * k,
     ph = pw / a,
     b = L.frame === 'print' ? w * 0.035 : 0;
   return { W: pw + 2 * b, H: ph + 2 * b, b, pw, ph };
 }
 const pic = (p, f) => cropTo(p, f.pw / f.ph);
+const MONTHS =
+  'January February March April May June July August September October November December'.split(' ');
+const monthOf = (p) => {
+  if (p.month) return p.month;
+  if (!p.date) return '';
+  const d = new Date(p.date);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+};
+// Lays photos over each other in a box. Tries many ways and keeps the one where no face lies under another photo,
+// no face is on the edge between two slides, and nothing is hidden for the most part.
+function pile(list, X, Y, W, H, size, r) {
+  const n = list.length;
+  // column by column, so the photos keep their order from left to right
+  const rows = clamp(Math.round(Math.sqrt((n * H) / W)), 1, n),
+    cols = Math.ceil(n / rows);
+  let best = null;
+  for (let t = 0; t < (n > 25 ? 40 : 70); t++) {
+    const order = list.map((_, i) => [r(), i]).sort((a, b) => a[0] - b[0]);
+    const way = list.map((p, i) => {
+      const col = Math.floor(i / rows),
+        cw = W / cols,
+        ch = H / Math.min(rows, n - col * rows),
+        loose = n > 1 ? 1 : 0.2,
+        w = size * (0.93 + r() * 0.16),
+        f = form(p, w);
+      const x = X + cw * (col + 0.5) + (r() - 0.5) * cw * 0.34 * loose,
+        y = Y + ch * ((i % rows) + 0.5 + (col % 2 ? 0.07 : -0.07) * loose) + (r() - 0.5) * ch * 0.3 * loose;
+      return {
+        x: f.W > W ? X + W / 2 : clamp(x, X + f.W * 0.47, X + W - f.W * 0.47),
+        y: f.H > H ? Y + H / 2 : clamp(y, Y + f.H * 0.48, Y + H - f.H * 0.48),
+        w,
+        f,
+        a: (r() - 0.5) * 0.2 * L.tilt,
+      };
+    });
+    order.forEach(([, i], z) => (way[i].z = z));
+    let bad = 0;
+    for (let i = 0; i < n; i++) {
+      const q = way[i],
+        s = pic(list[i], q.f),
+        k = q.f.pw / s.w,
+        L0 = q.x - q.f.W / 2,
+        T0 = q.y - q.f.H / 2;
+      const F = list[i].faces.map((c) => [
+        L0 + q.f.b + (c.x - s.x) * k,
+        T0 + q.f.b + (c.y - s.y) * k,
+        Math.max(26, c.r * k * 0.95),
+      ]);
+      for (const [u, v, o] of F) {
+        const e = Math.round(u / SW) * SW;
+        if (e > 0 && e < slides * SW && Math.abs(u - e) < o) bad += 3;
+        if (v - o < 6 || v + o > L.shape - 6) bad += 3;
+      }
+      let hid = 0;
+      for (let j = 0; j < n; j++) {
+        const g = way[j];
+        if (j === i || g.z < q.z || Math.abs(g.x - q.x) > (g.f.W + q.f.W) / 2) continue;
+        const l = g.x - g.f.W / 2,
+          t0 = g.y - g.f.H / 2;
+        const ow = Math.min(l + g.f.W, L0 + q.f.W) - Math.max(l, L0),
+          oh = Math.min(t0 + g.f.H, T0 + q.f.H) - Math.max(t0, T0);
+        if (ow <= 0 || oh <= 0) continue;
+        hid += (ow * oh) / (q.f.W * q.f.H);
+        for (const [u, v, o] of F)
+          if (u + o > l && u - o < l + g.f.W && v + o > t0 && v - o < t0 + g.f.H) bad += 2;
+      }
+      bad += hid > 0.3 ? (hid - 0.3) * 6 : 0;
+    }
+    if (!best || bad < best.bad) best = { bad, way };
+    if (!bad) break;
+  }
+  list.forEach((p, i) => {
+    const { x, y, w, a, z } = best.way[i];
+    items.set(p.id, { x, y, w, a, z: z + (list.z || 0) });
+  });
+}
+// How big the photos are, so that together they cover a little more than the box.
+const pileSize = (list, W, H, most) =>
+  clamp(Math.sqrt((1.3 * W * H) / list.length) * 0.94, 300, Math.min(most, H * 0.72));
+function yearLayout(r) {
+  const G = new Map();
+  for (const p of [...P].sort((a, b) => monthOf(a).localeCompare(monthOf(b)) || a.date - b.date)) {
+    const m = monthOf(p);
+    G.set(m, [...(G.get(m) || []), p]);
+  }
+  if (G.has('')) {
+    const none = G.get(''); // photos without a date go last
+    G.delete('');
+    G.set('', none);
+  }
+  const first = L.title ? 1 : 0;
+  let per = 5;
+  const need = () => first + [...G.values()].reduce((a, l) => a + Math.ceil(l.length / per), 0);
+  while (need() > 20 && per < MAX) per++;
+  slides = clamp(need(), 1, 20);
+  const years = new Set([...G.keys()].filter(Boolean).map((m) => m.slice(0, 4)));
+  let k = first,
+    z = 0;
+  for (const [m, l] of G) {
+    const n = Math.ceil(l.length / per),
+      top = m ? 215 : 60;
+    if (k >= 20) k = 19;
+    l.z = z;
+    pile(l, k * SW + 35, top, n * SW - 70, L.shape - top - 40, pileSize(l, n * SW, L.shape - top, 860), r);
+    z += l.length;
+    if (m) labels.push({ x: k * SW + 70, y: 125, t: MONTHS[m.slice(5) - 1] + (years.size > 1 ? ' ' + m.slice(0, 4) : '') });
+    k += n;
+  }
+}
 function layout() {
   items.clear();
+  labels = [];
   sel = null;
   const n = P.length,
     H = L.shape;
@@ -1394,6 +2976,7 @@ function layout() {
     });
     return;
   }
+  if (L.plan === 'year') return yearLayout(r);
   if (L.slots) {
     const per = L.slotSlides;
     P.forEach((p, i) => {
@@ -1405,6 +2988,13 @@ function layout() {
     return;
   }
   const lead = L.title ? 560 : 0;
+  if (L.plan === 'drop') {
+    let d = { 1: 2, 1.5: 3, 2.2: 4.5, 3: 6 }[L.dens] || 3;
+    while (Math.ceil(n / d + lead / SW) > 20) d += 0.2;
+    slides = clamp(Math.ceil(n / d + lead / SW - 0.01), 1, 20);
+    const W = slides * SW - lead;
+    return pile([...P], lead + 20, 30, W - 40, H - 60, pileSize(P, W, H, 940), r);
+  }
   let d = L.dens;
   while (Math.ceil(n / d + lead / SW) > 20) d += 0.1;
   slides = clamp(Math.ceil(n / d + lead / SW - 0.01), 1, 20);
@@ -1478,11 +3068,49 @@ function cork() {
   }
   return (tiles.cork = c);
 }
+// Sand, brown paper and a black album page: one tile that repeats without a seam.
+function paper(kind) {
+  if (tiles[kind]) return tiles[kind];
+  const c = cv(540, 540),
+    x = c.getContext('2d'),
+    r = rnd(kind.length * 13),
+    [base, dots, much] = {
+      sand: ['#dcc79f', ['#b99a66', '#f4e6c4', '#a98852', '#fff6e0', '#8f7040'], 0.34],
+      kraft: ['#b88d5e', ['#a1784b', '#cda678', '#8d673d', '#d9b88d'], 0.3],
+      album: ['#211f1d', ['#2e2b28', '#171513', '#383430'], 0.5],
+    }[kind];
+  x.fillStyle = base;
+  x.fillRect(0, 0, 540, 540);
+  for (let i = 0; i < (kind === 'sand' ? 14000 : 5200); i++) {
+    const u = r() * 540,
+      v = r() * 540,
+      a = kind === 'sand' ? 0.6 + r() * 1.3 : 1.5 + r() * 9,
+      b = kind === 'sand' ? a : 0.4 + r() * 0.7,
+      t = r() * 3.2;
+    x.fillStyle = dots[(r() * dots.length) | 0];
+    x.globalAlpha = r() * much;
+    for (const p of [0, 540, -540])
+      for (const q of [0, 540, -540]) {
+        if (u + p < -10 || u + p > 550 || v + q < -10 || v + q > 550) continue;
+        x.beginPath();
+        x.ellipse(u + p, v + q, a, b, t, 0, 7);
+        x.fill();
+      }
+  }
+  return (tiles[kind] = c);
+}
 function background(x, k) {
   const H = L.shape,
     X = k * SW,
     W = slides * SW; // x already stands in board measures; draws slide k
-  if (L.bg === 'white') {
+  if (SCENES[L.bg]) {
+    x.save();
+    x.beginPath();
+    x.rect(X, 0, SW, H);
+    x.clip();
+    SCENES[L.bg].paint(x, k, X, H, W);
+    x.restore();
+  } else if (L.bg === 'white') {
     const g = x.createLinearGradient(0, 0, 0, H);
     g.addColorStop(0, '#fbfcfc');
     g.addColorStop(1, '#e9edee');
@@ -1563,17 +3191,75 @@ function background(x, k) {
       x.fillStyle = '#ffffff14';
       x.fillRect(X, y, SW, 3);
     }
+  } else if (L.bg === 'sand' || L.bg === 'kraft' || L.bg === 'album') {
+    x.save();
+    x.fillStyle = x.createPattern(paper(L.bg), 'repeat');
+    x.fillRect(X, 0, SW, H);
+    x.restore();
+    if (L.bg === 'sand') {
+      const r = rnd(21); // what the wind leaves behind; the lines run on over all slides
+      for (let i = 0; i < 26; i++) {
+        const y = (i + 0.5) * (H / 26) + (r() - 0.5) * 30,
+          f = 0.002 + r() * 0.0015,
+          q = r() * 7;
+        for (const [dy, c] of [
+          [0, '#8a6a3c'],
+          [7, '#fff3d6'],
+        ]) {
+          x.strokeStyle = c;
+          x.globalAlpha = 0.16;
+          x.lineWidth = 9;
+          x.beginPath();
+          for (let u = X - 20; u <= X + SW + 20; u += 27) {
+            const v = y + dy + Math.sin(u * f + q) * 24 + Math.sin(u * f * 3.1 + q * 2) * 7;
+            u === X - 20 ? x.moveTo(u, v) : x.lineTo(u, v);
+          }
+          x.stroke();
+        }
+      }
+      x.globalAlpha = 1;
+    }
+  } else if (L.bg === 'photo') {
+    const c = blurred();
+    x.save();
+    x.imageSmoothingQuality = 'high';
+    x.translate(X, 0);
+    if (k % 2) {
+      x.translate(SW, 0);
+      x.scale(-1, 1); // every second slide is a mirror, so the edges fit together
+    }
+    x.drawImage(c, 6, 6, c.width - 12, c.height - 12, 0, 0, SW, H);
+    x.restore();
+    x.fillStyle = '#0b0e0d52';
+    x.fillRect(X, 0, SW, H);
   } else {
     x.fillStyle = L.color;
     x.fillRect(X, 0, SW, H);
   }
 }
+// The first photo, covers and all, as soft colours behind everything.
+function blurred() {
+  const p = P[0],
+    key = [p.id, H_(), JSON.stringify(p.faces.map((f) => [f.on, Math.round(f.x), Math.round(f.y), Math.round(f.r), kindOf(p, f)]))].join();
+  if (tiles.photo?.key === key) return tiles.photo;
+  const w = 180,
+    h = Math.round((w * L.shape) / SW),
+    a = cv(w, h),
+    c = cv(w, h);
+  drawPhoto(a.getContext('2d'), p, cropTo(p, w / h, true), 0, 0, w, h);
+  const x = c.getContext('2d');
+  x.filter = 'blur(9px) saturate(1.25)';
+  x.drawImage(a, -14, -14, w + 28, h + 28);
+  c.key = key;
+  return (tiles.photo = c);
+}
+const H_ = () => L.shape;
 function fastener(x, f, i) {
   const r = rnd(i * 31 + 5),
     y = -f.H / 2;
-  if (L.mode === 'single') return;
+  if (L.mode === 'single' || L.plan !== 'rows') return; // photos in a pile just lie there
   x.save();
-  if (L.bg === 'white') {
+  if (L.bg === 'white' || SCENES[L.bg]?.pins) {
     const c = ['#c8322b', '#2458b8', '#1f2527', '#e2b21a', '#2c8a57'][i % 5],
       R = 25,
       Y = y + R + 2;
@@ -1623,12 +3309,29 @@ function fastener(x, f, i) {
     x.beginPath();
     x.arc(-7, Y - 8, 4, 0, 7);
     x.fill();
-  } else if (L.bg === 'plain') {
+  } else if (L.bg === 'album') {
+    x.fillStyle = '#efe6d2';
+    const s = Math.min(64, f.W * 0.13);
+    for (const [u, v] of [
+      [-1, -1],
+      [1, -1],
+      [1, 1],
+      [-1, 1],
+    ]) {
+      const X = (u * f.W) / 2 + u * 7,
+        Y = (v * f.H) / 2 + v * 7;
+      x.beginPath();
+      x.moveTo(X, Y);
+      x.lineTo(X - u * s, Y);
+      x.lineTo(X, Y - v * s);
+      x.fill();
+    }
+  } else if (L.bg === 'plain' || L.bg === 'kraft' || SCENES[L.bg]?.tape) {
     x.translate(0, y + 4);
     x.rotate((r() - 0.5) * 0.16);
     const w = Math.min(200, f.W * 0.34),
       h = 52;
-    x.fillStyle = dark(L.color) ? '#e9e2c9d8' : ['#f0d9a4d8', '#b9d6c6d8', '#e7b9b0d8', '#b7c9e6d8'][i % 4];
+    x.fillStyle = L.bg === 'kraft' ? ['#f3ead2e0', '#d7e0d0e0', '#e9d3c0e0'][i % 3] : L.bg === 'plain' && dark(L.color) ? '#e9e2c9d8' : ['#f0d9a4d8', '#b9d6c6d8', '#e7b9b0d8', '#b7c9e6d8'][i % 4];
     x.shadowColor = '#0002';
     x.shadowBlur = 5;
     x.beginPath();
@@ -1648,10 +3351,11 @@ function item(x, p, t, i) {
   x.translate(t.x, t.y);
   x.rotate(t.a);
   if (L.frame !== 'none' || L.bg !== 'plain' || L.mode !== 'single') {
+    const s = x.getTransform().a; // shadows don't follow the scale by themselves
     x.save();
     x.shadowColor = L.bg === 'white' ? '#0005' : '#0009';
-    x.shadowBlur = 26;
-    x.shadowOffsetY = 12;
+    x.shadowBlur = (L.plan === 'rows' ? 26 : 34) * Math.min(1, s * 1.4);
+    x.shadowOffsetY = 12 * Math.min(1, s * 1.4);
     x.fillStyle = '#fdfcf8';
     x.fillRect(-f.W / 2, -f.H / 2, f.W, f.H);
     x.restore();
@@ -1674,11 +3378,44 @@ function item(x, p, t, i) {
   fastener(x, f, i);
   x.restore();
 }
+const ink = () =>
+  SCENES[L.bg]
+    ? SCENES[L.bg].light
+      ? '#fff8ea'
+      : L.bg === 'notebook'
+        ? '#1d4fa8'
+        : '#2b170a'
+    : L.bg === 'white'
+    ? '#1d4fa8'
+    : L.bg === 'cork' || L.bg === 'kraft' || L.bg === 'sand'
+      ? '#2b170a'
+      : L.bg !== 'plain' || dark(L.color)
+        ? '#fff8ea'
+        : '#1d4fa8';
+function months(x, k) {
+  if (L.mode !== 'board' || L.plan !== 'year') return;
+  for (const l of labels) {
+    if (Math.floor(l.x / SW) !== k) continue;
+    x.save();
+    x.translate(l.x, l.y);
+    x.rotate(-0.035);
+    x.font = `600 ${l.t.length > 11 ? 130 : 165}px ${PEN}`;
+    x.textBaseline = 'middle';
+    x.fillStyle = ink();
+    if (L.bg === 'photo' || SCENES[L.bg]?.light) {
+      x.shadowColor = '#0009';
+      x.shadowBlur = 22;
+    }
+    x.fillText(l.t, 0, 0);
+    x.restore();
+  }
+}
 function title(x) {
   if (!L.title || L.mode !== 'board') return;
   const lines = [];
-  let z = 150,
-    W = 500;
+  const alone = L.plan === 'year'; // then the words have the first slide for themselves
+  let z = alone ? 330 : 150,
+    W = alone ? 860 : 500;
   do {
     x.font = `600 ${z}px ${PEN}`;
     lines.length = 0;
@@ -1693,13 +3430,13 @@ function title(x) {
     lines.push(l);
     z -= 6;
   } while ((lines.some((l) => x.measureText(l).width > W) || lines.length * z > L.shape * 0.7) && z > 40);
+  if (alone) z += 6;
   x.save();
-  x.translate(300, L.shape / 2);
+  x.translate(alone ? SW / 2 : 300, L.shape / 2);
   x.rotate(-0.05);
   x.textAlign = 'center';
   x.textBaseline = 'middle';
-  const light = L.bg === 'wood' || (L.bg === 'plain' && dark(L.color));
-  x.fillStyle = L.bg === 'cork' ? '#2b170a' : light ? '#fff8ea' : '#1d4fa8';
+  x.fillStyle = ink();
   lines.forEach((l, i) => x.fillText(l, 0, (i - (lines.length - 1) / 2) * z * 0.95));
   x.restore();
 }
@@ -1714,9 +3451,10 @@ function slide(k, w) {
   for (const [p, t, i] of P.map((p, i) => [p, items.get(p.id), i])
     .filter((q) => q[1])
     .sort((a, b) => a[1].z - b[1].z)) {
-    const R = t.w * 1.1;
+    const R = t.w * 1.2;
     if (t.x + R > k * SW && t.x - R < (k + 1) * SW) item(x, p, t, i);
   }
+  months(x, k);
   return c;
 }
 
@@ -1724,6 +3462,7 @@ let bs = 1,
   drawing = 0;
 function board() {
   const plain = L.mode === 'photos';
+  $('#board').classList.toggle('hold', !!sel);
   $('#board').style.display = plain ? 'none' : '';
   $('#plainnote').hidden = !plain;
   if (plain) {
@@ -1787,6 +3526,97 @@ function place() {
   s.style.height = f.H * bs + 'px';
   s.style.transform = `rotate(${t.a}rad)`;
 }
+// Ready styles. The little pictures are your own photos.
+const STYLES = [
+  ['Whiteboard', { plan: 'rows', bg: 'white', frame: 'polaroid', dens: 1.5, tilt: 1 }],
+  ['Holiday', { plan: 'drop', bg: 'sand', frame: 'print', dens: 1.5, tilt: 2.2 }],
+  ['The year', { plan: 'year', bg: 'photo', frame: 'print', dens: 1.5, tilt: 1 }],
+  ['Your colours', { plan: 'drop', bg: 'photo', frame: 'print', dens: 1.5, tilt: 1 }],
+  ['On the table', { plan: 'drop', bg: 'wood', frame: 'polaroid', dens: 2.2, tilt: 2.2 }],
+  ['Album', { plan: 'rows', bg: 'album', frame: 'print', dens: 1.5, tilt: 0 }],
+  ['Scrapbook', { plan: 'drop', bg: 'kraft', frame: 'print', dens: 2.2, tilt: 2.2 }],
+  ['Pinned up', { plan: 'rows', bg: 'cork', frame: 'polaroid', dens: 2.2, tilt: 2.2 }],
+  ['Fireworks', { plan: 'rows', bg: 'fire', frame: 'print', dens: 1.5, tilt: 2.2 }],
+  ['Beach', { plan: 'rows', bg: 'beach', frame: 'print', dens: 1.5, tilt: 2.2 }],
+  ['Sunset', { plan: 'rows', bg: 'sunset', frame: 'print', dens: 1.5, tilt: 1 }],
+  ['Film', { mode: 'single', plan: 'rows', bg: 'film', frame: 'none' }],
+  ['Trail map', { plan: 'rows', bg: 'map', frame: 'print', dens: 1.5, tilt: 1 }],
+  ['Jungle', { plan: 'rows', bg: 'jungle', frame: 'print', dens: 1.5, tilt: 1 }],
+  ['Winter', { plan: 'rows', bg: 'winter', frame: 'polaroid', dens: 2.2, tilt: 1 }],
+  ['Christmas', { plan: 'rows', bg: 'xmas', frame: 'polaroid', dens: 1.5, tilt: 1 }],
+  ['Confetti', { plan: 'rows', bg: 'party', frame: 'print', dens: 2.2, tilt: 2.2 }],
+  ['Night sky', { plan: 'drop', bg: 'night', frame: 'polaroid', dens: 2.2, tilt: 2.2 }],
+  ['Blackboard', { plan: 'rows', bg: 'chalk', frame: 'polaroid', dens: 1.5, tilt: 1 }],
+  ['Notebook', { plan: 'rows', bg: 'notebook', frame: 'print', dens: 2.2, tilt: 1 }],
+  ['Marble', { plan: 'rows', bg: 'marble', frame: 'print', dens: 1.5, tilt: 0 }],
+  ['Quiet', { mode: 'single', plan: 'rows', bg: 'plain', color: '#ffffff', frame: 'none' }],
+];
+let yearTitle = ''; // the year that was filled in by itself; it goes again with another style
+const noYear = () => {
+  if (L.title && L.title === yearTitle) L.title = '';
+  yearTitle = '';
+};
+function byMonth(go) {
+  const y = [...new Set(P.map((p) => monthOf(p).slice(0, 4)).filter(Boolean))].sort();
+  if (!L.title && y.length) L.title = yearTitle = y.length > 1 ? `${y[0]} to ${y.at(-1)}` : y[0];
+  go();
+}
+// Draws something with another style, and puts everything back afterwards.
+function trying(o, f) {
+  const old = [L, items, slides, labels, sel];
+  L = { ...L, mode: 'board', ...o };
+  delete L.slots;
+  items = new Map();
+  try {
+    layout();
+    return f();
+  } finally {
+    [L, items, slides, labels, sel] = old;
+  }
+}
+const shown = new Map(),
+  waitList = [];
+let lazy = 0;
+function styleTile([name, o]) {
+  const key = P.map((p) => p.id + thumbKey(p) + monthOf(p) + (p.whole ?? '')).join() + L.shape + !!L.title,
+    on = Object.keys(o).every((k) => L[k] === o[k]) && L.mode === (o.mode || 'board') && !L.slots;
+  let c = shown.get(name);
+  if (!c) shown.set(name, (c = cv(152, 190)));
+  if (c.key !== key) {
+    c.key = key;
+    waitList.push([c, o, key]);
+    if (!lazy) lazy = setTimeout(nextStyle, 60);
+  }
+  const b = el('button', { className: 'style' + (on ? ' on' : ''), onclick: () => {
+    const go = () => {
+      Object.assign(L, { mode: 'board' }, o);
+      delete L.slots;
+      layout();
+      saveLook();
+      draw();
+    };
+    if (o.plan === 'year') return byMonth(go);
+    noYear();
+    go();
+  } }, c, el('span', { textContent: name }));
+  return b;
+}
+function nextStyle() {
+  lazy = 0;
+  const w = waitList.shift();
+  if (!w) return;
+  const [c, o, key] = w;
+  if (c.key === key && P.length && tab === 'look' && !P.some((p) => !p.c))
+    trying(o, () => {
+      const s = slide(L.plan === 'year' && L.title && slides > 1 ? 1 : 0, 152),
+        x = c.getContext('2d');
+      x.clearRect(0, 0, c.width, c.height);
+      const h = Math.min(s.height, c.height);
+      x.drawImage(s, 0, (s.height - h) / 2, s.width, h, 0, (c.height - h) / 2, s.width, h);
+    });
+  else c.key = '';
+  if (waitList.length) lazy = setTimeout(nextStyle, 0);
+}
 function looks() {
   const ch = (t, on, go) =>
       el('button', { className: 'chip' + (on ? ' on' : ''), textContent: t, onclick: go }),
@@ -1815,15 +3645,38 @@ function looks() {
       p.text = tx.value;
       paint();
     };
+    const zs = () => [...items.values()].map((q) => q.z),
+      line = (...c) => el('div', { className: 'row' }, ...c);
+    const mo = el('select', { className: 'chip', title: 'Month' });
+    if (L.plan === 'year') {
+      const now = monthOf(p),
+        year = now.slice(0, 4) || String(new Date().getFullYear()),
+        all = new Set(P.map(monthOf).filter(Boolean));
+      MONTHS.forEach((_, i) => all.add(`${year}-${String(i + 1).padStart(2, '0')}`));
+      if (!now) mo.append(new Option('No month', ''));
+      [...all].sort().forEach((m) => mo.append(new Option(`${MONTHS[m.slice(5) - 1]} ${m.slice(0, 4)}`, m, false, m === now)));
+      mo.onchange = () => {
+        p.month = mo.value;
+        layout();
+        draw();
+      };
+    }
     A.replaceChildren(
-      el(
-        'div',
-        { className: 'row' },
-        el('span', { className: 'dim', textContent: 'Drag it with one finger, turn and size it with two.' }),
+      line(
+        el('span', {
+          className: 'dim',
+          textContent: 'One finger anywhere moves it. Two fingers size and turn it. Tap beside it when it’s good.',
+        }),
       ),
-      el(
-        'div',
-        { className: 'row' },
+      line(
+        ch('Move the photo in the frame', 0, () => cropPhoto(p)),
+        ch(
+          'Whole photo',
+          whole(p),
+          go(() => (p.whole = !whole(p))),
+        ),
+      ),
+      line(
         ch(
           'Bigger',
           0,
@@ -1835,24 +3688,23 @@ function looks() {
           go(() => (t.w = Math.max(200, t.w / 1.08))),
         ),
         ch(
-          'Turn left',
+          'Straight',
           0,
-          go(() => (t.a -= 0.05)),
-        ),
-        ch(
-          'Turn right',
-          0,
-          go(() => (t.a += 0.05)),
+          go(() => (t.a = 0)),
         ),
         ch(
           'On top',
           0,
-          go(() => (t.z = Math.max(...[...items.values()].map((q) => q.z)) + 1)),
+          go(() => (t.z = Math.max(...zs()) + 1)),
+        ),
+        ch(
+          'Underneath',
+          0,
+          go(() => (t.z = Math.min(...zs()) - 1)),
         ),
       ),
-      el(
-        'div',
-        { className: 'row' },
+      line(
+        ...(L.plan === 'year' ? [mo] : []),
         ...(L.frame === 'polaroid' ? [tx] : []),
         ch(
           'Done',
@@ -1867,7 +3719,7 @@ function looks() {
     ti = el('input', {
       type: 'text',
       value: L.title,
-      placeholder: 'Words on the board, like “Summer 2027”',
+      placeholder: L.plan === 'year' ? 'Words on the first slide, like “2026”' : 'Words on the board, like “Summer 2027”',
       maxLength: 60,
     });
   ti.onchange = () => {
@@ -1887,14 +3739,21 @@ function looks() {
   const row = (n, ...c) =>
       el('div', { className: 'row' }, el('span', { className: 'lab', textContent: n }), ...c),
     brd = L.mode === 'board';
-  const R = [
-    row(
-      'How',
-      ch('Photo board', brd, lay({ mode: 'board' })),
-      ch('One per slide', L.mode === 'single', lay({ mode: 'single' })),
-      ch('Only the photos', L.mode === 'photos', lay({ mode: 'photos' })),
-    ),
-  ];
+  const plan = (v) => () => {
+      if (v !== 'year') noYear();
+      lay({ mode: 'board', plan: v })();
+    },
+    R = [
+      row('Style', ...STYLES.map(styleTile)),
+      row(
+        'How',
+        ch('Side by side', brd && L.plan === 'rows', plan('rows')),
+        ch('Overlapping', brd && L.plan === 'drop', plan('drop')),
+        ch('By month', brd && L.plan === 'year', () => byMonth(plan('year'))),
+        ch('One per slide', L.mode === 'single', lay({ mode: 'single' })),
+        ch('Only the photos', L.mode === 'photos', lay({ mode: 'photos' })),
+      ),
+    ];
   if (L.mode !== 'photos') {
     R.push(
       row(
@@ -1903,6 +3762,11 @@ function looks() {
           ['white', 'Whiteboard'],
           ['cork', 'Cork'],
           ['wood', 'Wood'],
+          ['sand', 'Sand'],
+          ['kraft', 'Brown paper'],
+          ['album', 'Black album'],
+          ['photo', 'Your colours'],
+          ...Object.entries(SCENES).map(([b, s]) => [b, s.name]),
           ['plain', 'Colour'],
         ].map(([b, t]) => ch(t, L.bg === b, only({ bg: b }))),
       ),
@@ -1937,12 +3801,15 @@ function looks() {
       R.push(
         row(
           'Photos',
-          ...[
-            [1, 'Big'],
-            [1.5, 'Medium'],
-            [2.2, 'Small'],
-            [3, 'Many'],
-          ].map(([b, t]) => ch(t, L.dens === b && !L.slots, lay({ dens: b }))),
+          ...(L.plan === 'year'
+            ? []
+            : [
+                [1, 'Big'],
+                [1.5, 'Medium'],
+                [2.2, 'Small'],
+                [3, 'Many'],
+              ]
+          ).map(([b, t]) => ch(t, L.dens === b && !L.slots, lay({ dens: b }))),
           ch('Mix them up', 0, () => {
             L.seed++;
             lay({})();
@@ -1975,7 +3842,7 @@ function looks() {
           const n = prompt('Name for this look', 'My look ' + (T.length + 1));
           if (!n) return;
           const q = { ...L, name: n.slice(0, 30), title: '' };
-          if (brd) {
+          if (brd && L.plan !== 'year') {
             q.slots = P.map((p) => items.get(p.id))
               .filter(Boolean)
               .map((t) => ({ x: t.x, y: t.y / L.shape, w: t.w, a: t.a }));
@@ -2046,12 +3913,14 @@ function paint() {
 }
 {
   const b = $('#board'),
-    s = $('#sel'),
     at = new Map();
-  let g = null;
+  let g = null,
+    moved = 0,
+    last = 0; // for the double tap
   b.addEventListener('scroll', dots);
   b.addEventListener('click', (e) => {
-    if (e.target.tagName !== 'CANVAS') return;
+    if (moved) return;
+    const was = sel;
     const c = $('#wall canvas').getBoundingClientRect(),
       X = (e.clientX - c.left) / bs,
       Y = (e.clientY - c.top) / bs;
@@ -2069,30 +3938,28 @@ function paint() {
             return Math.abs(u * C - v * S) < f.W / 2 && Math.abs(u * S + v * C) < f.H / 2;
           })?.[0]) ||
       null;
+    if (sel && sel === was && Date.now() - last < 350) return cropPhoto(sel); // twice on a photo: move it in its frame
+    last = Date.now();
     draw();
   });
-  const two = () => {
-      const [p, q] = [...at.values()];
-      return {
-        x: (p[0] + (q?.[0] ?? p[0])) / 2,
-        y: (p[1] + (q?.[1] ?? p[1])) / 2,
-        d: q ? Math.hypot(p[0] - q[0], p[1] - q[1]) : 0,
-        r: q ? Math.atan2(q[1] - p[1], q[0] - p[0]) : 0,
-      };
-    },
-    begin = () => {
-      const t = sel && items.get(sel.id);
-      g = at.size && t ? { ...two(), t: { ...t }, sx: b.scrollLeft } : null;
-    };
-  s.addEventListener('pointerdown', (e) => {
-    s.setPointerCapture(e.pointerId);
-    if (at.size < 2) at.set(e.pointerId, [e.clientX, e.clientY]);
+  // As long as a photo is chosen, the whole board follows your fingers, not only the photo itself.
+  const begin = () => {
+    const t = sel && items.get(sel.id);
+    g = at.size && t ? { ...hand2(at), t: { ...t }, sx: b.scrollLeft } : null;
+  };
+  b.addEventListener('pointerdown', (e) => {
+    moved = 0;
+    if (!sel || at.size > 1) return;
+    b.setPointerCapture(e.pointerId);
+    at.set(e.pointerId, [e.clientX, e.clientY]);
     begin();
   });
-  s.addEventListener('pointermove', (e) => {
+  b.addEventListener('pointermove', (e) => {
     if (!at.has(e.pointerId) || !g) return;
+    if (!moved && at.size === 1 && Math.hypot(e.clientX - g.x, e.clientY - g.y) < 7) return;
+    moved = 1;
     at.set(e.pointerId, [e.clientX, e.clientY]);
-    const n = two(),
+    const n = hand2(at),
       t = items.get(sel.id),
       B = b.getBoundingClientRect();
     if (at.size === 1 && (n.x > B.right - 34 || n.x < B.left + 34))
@@ -2106,8 +3973,8 @@ function paint() {
     paint();
   });
   for (const n of ['pointerup', 'pointercancel'])
-    s.addEventListener(n, (e) => {
-      at.delete(e.pointerId);
+    b.addEventListener(n, (e) => {
+      if (!at.delete(e.pointerId)) return;
       begin();
     });
 }
@@ -2148,14 +4015,18 @@ async function save() {
     nr = (a) => a.map((p) => P.indexOf(p) + 1).join(', '),
     note = el(
       'div',
-      { className: 'note' + (none.length || off.length || busy ? ' bad' : '') },
+      { className: 'note' + (none.length || busy ? ' bad' : '') },
       el('b', { textContent: 'Look at every picture before you post it' }),
     ),
     ul = el('ul');
   if (busy) ul.append(el('li', { textContent: 'The face finder is still busy. Wait a moment.' }));
   if (none.length)
     ul.append(el('li', { textContent: `No face was found in photo ${nr(none)}. Is that right?` }));
-  if (off.length) ul.append(el('li', { textContent: `A face is showing on purpose in photo ${nr(off)}.` }));
+  if (off.length) ul.append(
+      el('li', {
+        textContent: `In photo ${nr(off)} a face shows, because you chose that. If that’s right, you don’t have to do anything.`,
+      }),
+    );
   ul.append(
     el('li', {
       textContent:
@@ -2170,6 +4041,7 @@ async function save() {
   if (busy) return;
   const n = L.mode === 'photos' ? P.length : slides;
   say('Making the pictures…');
+  const t0 = Date.now();
   for (let k = 0; k < n; k++) {
     let c;
     if (L.mode === 'photos') {
@@ -2187,6 +4059,7 @@ async function save() {
     files.push(f);
     pics.append(el('img', { src: f.url, alt: `Picture ${k + 1}` }));
   }
+  step('made', (Date.now() - t0) / 1000);
   const get = el('button', {
     className: 'btn main',
     textContent: n > 1 ? `Save all ${n} to the phone` : 'Save to the phone',
@@ -2200,6 +4073,7 @@ async function save() {
     }
     get.disabled = false;
     say('Saved in Downloads');
+    step('put', files.length);
   };
   acts.append(get);
   if (window.Phone) {
@@ -2219,12 +4093,14 @@ async function save() {
         const a = Phone.save(files[i].name, b, now + (files.length - i) * 1000);
         if (!a) {
           say('');
+          step('full');
           alert('The phone could not save picture ' + (i + 1) + '. Is it full?');
           return null;
         }
         u[i] = a;
       }
       say('Saved in the gallery');
+      step('put', files.length);
       return (done = u);
     };
     get.onclick = async () => {
@@ -2281,7 +4157,7 @@ function draw() {
 } // many wishes, one drawing
 function drawNow() {
   const op = P.filter((p) => !p.c).length;
-  if (op && tab !== 'photos') tab = 'photos';
+  if (op && tab !== 'photos' && tab !== 'report') tab = 'photos';
   document.querySelectorAll('section').forEach((s) => s.classList.toggle('on', s.id === tab));
   document.querySelectorAll('nav button').forEach((b) => {
     b.classList.toggle('on', b.dataset.t === tab);
@@ -2297,16 +4173,17 @@ function drawNow() {
           ? `${P.length} photos, ${P.reduce((a, p) => a + p.faces.filter((f) => f.on).length, 0)} faces covered`
           : '',
   );
-  if (!P.length && tab !== 'photos') {
+  if (!P.length && tab !== 'photos' && tab !== 'report') {
     tab = 'photos';
     return drawNow();
   }
-  ({ photos: grid, faces, look: board, save })[tab]();
+  ({ photos: grid, faces, look: board, save, report: reportPage })[tab]();
 }
 document.querySelectorAll('nav button').forEach(
   (b) =>
     (b.onclick = () => {
       tab = b.dataset.t;
+      step(tab);
       sel = null;
       if (tab === 'look' && !items.size) layout();
       draw();
@@ -2317,11 +4194,11 @@ $('#pick').onchange = (e) => {
   e.target.value = '';
 };
 $('#soft').oninput = (e) => {
-  cover.blur = 22 - e.target.value;
-  keep.set('cover', cover);
-  faces();
+  change({ blur: 22 - e.target.value });
+  under = null;
+  stage();
 };
-$('#soft').value = 22 - cover.blur;
+$('#soft').onchange = () => draw();
 addEventListener('resize', () => draw());
 addEventListener('beforeunload', (e) => {
   if (P.length) e.preventDefault();
@@ -2345,6 +4222,7 @@ function incoming(from, to) {
   add(
     Array.from({ length: to - from }, (_, i) => ({
       src: '/in/' + (from + i),
+      ...about(from + i),
       name: 'photo ' + (P.length + i + 1),
     })),
   );
@@ -2352,9 +4230,15 @@ function incoming(from, to) {
 if (window.Phone)
   $('#pick').addEventListener('click', (e) => {
     e.preventDefault();
-    Phone.pick();
+    openLibrary();
   });
 function goBack() {
+  if (closeTop()) return true;
+  if (face && tab === 'faces') {
+    face = null;
+    draw();
+    return true;
+  }
   if (sel) {
     sel = null;
     draw();
@@ -2362,7 +4246,7 @@ function goBack() {
   }
   if (tab === 'photos') return false;
   const T = ['photos', 'faces', 'look', 'save'];
-  tab = T[T.indexOf(tab) - 1];
+  tab = tab === 'report' ? 'photos' : T[T.indexOf(tab) - 1];
   draw();
   return true;
 }

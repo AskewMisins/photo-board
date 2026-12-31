@@ -1,21 +1,29 @@
 package no.askew.photoboard;
 
+import android.Manifest;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
 import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.ContentUris;
 import android.content.ContentValues;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.content.res.Configuration;
+import android.database.Cursor;
 import android.graphics.Bitmap;
 import android.graphics.ColorSpace;
 import android.graphics.ImageDecoder;
 import android.graphics.Insets;
+import android.media.ExifInterface;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.provider.MediaStore;
+import android.provider.Settings;
 import android.util.Base64;
+import android.util.Size;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.*;
@@ -29,10 +37,13 @@ import java.io.OutputStream;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.Map;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
 /**
- * The page from the app itself (assets/photos.html) in a window. Three things the page can't do alone: take
- * photos from a Share, put pictures in the gallery, open Android's share menu.
+ * The page from the app itself (assets/photos.html) in a window. Four things the page can't do alone: show the
+ * photos on this phone (only after a yes), take photos from a Share, put pictures in the gallery, open Android's
+ * share menu.
  */
 public class MainActivity extends Activity {
     static final String HOME =
@@ -48,6 +59,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        Trouble.watch(this);
         root = new FrameLayout(this);
         root.setBackgroundColor(getColor(R.color.bg));
         root.setOnApplyWindowInsetsListener((v, in) -> {
@@ -107,8 +119,14 @@ public class MainActivity extends Activity {
                             f = incoming.get(Integer.parseInt(u.substring(HOME.length() + 3)));
                         }
                         return new WebResourceResponse(
-                            "image/jpeg", null, new ByteArrayInputStream(small(f)));
+                            "image/jpeg", null, new ByteArrayInputStream(small(f, 1920, 96)));
                     }
+                    if (u.startsWith(HOME + "thumb/"))
+                        return new WebResourceResponse("image/jpeg", null,
+                            new ByteArrayInputStream(thumb(photo(u.substring(HOME.length() + 6)))));
+                    if (u.startsWith(HOME + "big/"))
+                        return new WebResourceResponse("image/jpeg", null,
+                            new ByteArrayInputStream(small(photo(u.substring(HOME.length() + 4)), 1600, 88)));
                 } catch (Exception e) {
                     android.util.Log.w("photoboard", "not opened", e);
                 }
@@ -125,6 +143,7 @@ public class MainActivity extends Activity {
             @Override
             public boolean onRenderProcessGone(
                 WebView v, RenderProcessGoneDetail d) { // out of memory: start clean instead of closing
+                Trouble.note(MainActivity.this, d.didCrash() ? "the page crashed" : "Android stopped the page to free memory");
                 root.removeView(web);
                 web.destroy();
                 synchronized (incoming) {
@@ -256,18 +275,143 @@ public class MainActivity extends Activity {
      * Android opens the photo (also HEIC), turned the right way up and no bigger than needed. A 50 megapixel
      * photo never sits in memory whole.
      */
-    private synchronized byte[] small(Uri f) throws Exception {
+    private synchronized byte[] small(Uri f, int side, int quality) throws Exception {
         Bitmap b =
             ImageDecoder.decodeBitmap(ImageDecoder.createSource(getContentResolver(), f), (d, info, src) -> {
                 d.setAllocator(ImageDecoder.ALLOCATOR_SOFTWARE);
                 d.setTargetColorSpace(ColorSpace.get(ColorSpace.Named.SRGB));
                 d.setTargetSampleSize(
-                    Math.max(1, Math.max(info.getSize().getWidth(), info.getSize().getHeight()) / 1920));
+                    Math.max(1, Math.max(info.getSize().getWidth(), info.getSize().getHeight()) / side));
             });
         ByteArrayOutputStream o = new ByteArrayOutputStream();
-        b.compress(Bitmap.CompressFormat.JPEG, 96, o);
+        b.compress(Bitmap.CompressFormat.JPEG, quality, o);
         b.recycle();
         return o.toByteArray();
+    }
+
+    private static Uri photo(String number) {
+        return ContentUris.withAppendedId(
+            MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL), Long.parseLong(number));
+    }
+
+    private byte[] thumb(Uri f) throws Exception {
+        Bitmap b = getContentResolver().loadThumbnail(f, new Size(320, 320), null);
+        ByteArrayOutputStream o = new ByteArrayOutputStream();
+        b.compress(Bitmap.CompressFormat.JPEG, 82, o);
+        b.recycle();
+        return o.toByteArray();
+    }
+
+    private boolean settings;
+
+    private boolean may(String what) {
+        return checkSelfPermission(what) == PackageManager.PERMISSION_GRANTED;
+    }
+
+    /** all, some (Android 14: only the ones you chose), or none. */
+    private String access() {
+        if (may(Build.VERSION.SDK_INT >= 33 ? Manifest.permission.READ_MEDIA_IMAGES
+                                            : Manifest.permission.READ_EXTERNAL_STORAGE))
+            return "all";
+        return Build.VERSION.SDK_INT >= 34 && may(Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED) ? "some"
+                                                                                                       : "none";
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+        if (settings) { // back from Android's settings: look again
+            settings = false;
+            library("no");
+        }
+    }
+
+    @Override
+    public void onRequestPermissionsResult(int code, String[] what, int[] how) {
+        boolean again = what.length > 0 && shouldShowRequestPermissionRationale(what[0]);
+        library(again || what.length == 0 ? "none" : "no"); // "no": Android won't ask a second time
+    }
+
+    /** The list for the picker: number, day and album of every photo. No names, no places. */
+    private void library(String without) {
+        new Thread(() -> {
+            String js;
+            try {
+                JSONObject d = new JSONObject();
+                String state = access();
+                d.put("state", "none".equals(state) ? without : state);
+                if (!"none".equals(state)) {
+                    JSONArray photos = new JSONArray(), names = new JSONArray();
+                    Map<String, Integer> albums = new HashMap<>();
+                    try (Cursor c = getContentResolver().query(
+                             MediaStore.Images.Media.getContentUri(MediaStore.VOLUME_EXTERNAL),
+                             new String[] {"_id", "datetaken", "date_modified", "bucket_display_name", "_display_name"}, null, null,
+                             null)) {
+                        ArrayList<long[]> l = new ArrayList<>();
+                        while (c != null && c.moveToNext()) {
+                            String a = c.getString(3) == null ? "Other" : c.getString(3);
+                            Integer k = albums.get(a);
+                            if (k == null) {
+                                albums.put(a, k = albums.size());
+                                names.put(a);
+                            }
+                            long day = c.getLong(1);
+                            if (day <= 0)
+                                day = dayInName(c.getString(4));
+                            l.add(new long[] {c.getLong(0), day > 0 ? day : c.getLong(2) * 1000, k});
+                        }
+                        l.sort((p, q) -> Long.compare(q[1], p[1]));
+                        for (long[] p : l) photos.put(new JSONArray().put(p[0]).put(p[1]).put(p[2]));
+                    }
+                    d.put("names", names).put("photos", photos);
+                }
+                js = d.toString();
+            } catch (Exception e) {
+                Trouble.note(this, "the list of photos could not be read");
+                js = "{\"state\":\"none\"}";
+            }
+            String s = js.replace("\u2028", " ").replace("\u2029", " ");
+            runOnUiThread(() -> web.evaluateJavascript("libraryIs(" + s + ")", null));
+        }).start();
+    }
+
+    private static final java.util.regex.Pattern DAY =
+        java.util.regex.Pattern.compile("(?<![0-9])(20[0-9]{2})[-_.]?(0[1-9]|1[0-2])[-_.]?(0[1-9]|[12][0-9]|3[01])(?![0-9])");
+
+    /** Android doesn't know the day of many copied and WhatsApp photos, but their name often says it: IMG-20260628-WA0001. */
+    private static long dayInName(String name) {
+        java.util.regex.Matcher m = DAY.matcher(name == null ? "" : name);
+        if (!m.find())
+            return 0;
+        long day = new java.util.GregorianCalendar(Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)) - 1,
+            Integer.parseInt(m.group(3)), 12, 0).getTimeInMillis();
+        return day < System.currentTimeMillis() + 86400000L ? day : 0;
+    }
+
+    /** When was it taken? What the phone knows, what the photo itself says, its name, when the file was made. 0 = no idea. */
+    private long day(Uri f) {
+        try (Cursor c = getContentResolver().query(f, new String[] {"datetaken"}, null, null, null)) {
+            if (c != null && c.moveToFirst() && c.getLong(0) > 0)
+                return c.getLong(0);
+        } catch (Exception ignored) {
+        }
+        try (InputStream i = getContentResolver().openInputStream(f)) {
+            String s = new ExifInterface(i).getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL);
+            if (s != null)
+                return new java.text.SimpleDateFormat("yyyy:MM:dd HH:mm:ss", java.util.Locale.US).parse(s).getTime();
+        } catch (Exception ignored) {
+        }
+        try (Cursor c = getContentResolver().query(f, new String[] {"_display_name"}, null, null, null)) {
+            if (c != null && c.moveToFirst() && dayInName(c.getString(0)) > 0)
+                return dayInName(c.getString(0));
+        } catch (Exception ignored) {
+        }
+        try (Cursor c = getContentResolver().query(f, new String[] {"date_modified"}, null, null, null)) {
+            if (c != null && c.moveToFirst())
+                return c.getLong(0) * 1000;
+        } catch (Exception ignored) {
+        }
+        return 0;
     }
 
     private void choose(int code, boolean many) {
@@ -312,6 +456,56 @@ public class MainActivity extends Activity {
 
     class Phone {
         @JavascriptInterface
+        public void library() {
+            MainActivity.this.library("none");
+        }
+
+        /** Android's own question. With "some" it lets you choose other photos. */
+        @JavascriptInterface
+        public void allow() {
+            runOnUiThread(()
+                              -> requestPermissions(Build.VERSION.SDK_INT >= 34
+                                      ? new String[] {Manifest.permission.READ_MEDIA_IMAGES,
+                                          Manifest.permission.READ_MEDIA_VISUAL_USER_SELECTED}
+                                      : new String[] {Build.VERSION.SDK_INT >= 33
+                                              ? Manifest.permission.READ_MEDIA_IMAGES
+                                              : Manifest.permission.READ_EXTERNAL_STORAGE},
+                                  3));
+        }
+
+        @JavascriptInterface
+        public void settings() {
+            settings = true;
+            runOnUiThread(()
+                              -> startActivity(new Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                  Uri.fromParts("package", getPackageName(), null))));
+        }
+
+        /** The photos you picked, by number. */
+        @JavascriptInterface
+        public void take(String list) {
+            synchronized (incoming) {
+                for (String s : list.split(","))
+                    if (s.matches("[0-9]{1,18}"))
+                        incoming.add(photo(s));
+            }
+            runOnUiThread(MainActivity.this::tell);
+        }
+
+        /** Day and number of a photo that came in, for "By month". Stays on the phone. */
+        @JavascriptInterface
+        public String about(int n) {
+            Uri f;
+            synchronized (incoming) {
+                if (n < 0 || n >= incoming.size())
+                    return "";
+                f = incoming.get(n);
+            }
+            String last = f.getLastPathSegment();
+            return day(f) + "," + ("media".equals(f.getAuthority()) && last != null && last.matches("[0-9]+") ? last : "");
+        }
+
+        @JavascriptInterface
         public void pick() {
             runOnUiThread(() -> {
                 try {
@@ -352,6 +546,37 @@ public class MainActivity extends Activity {
                     }
                 return "";
             }
+        }
+
+        /** For the report: phone, Android, memory and why the app was closed last time. Only shown on the screen. */
+        @JavascriptInterface
+        public String facts() {
+            return Trouble.facts(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void forget() {
+            Trouble.forget(MainActivity.this);
+        }
+
+        @JavascriptInterface
+        public void copy(String text) {
+            getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Photo board", text));
+        }
+
+        /** Opens one of our own GitHub pages in the phone's browser. This app has no internet itself. */
+        @JavascriptInterface
+        public void open(String page) {
+            if (!page.matches("(/[a-z]+){1,3}"))
+                return;
+            runOnUiThread(() -> {
+                try {
+                    startActivity(new Intent(
+                        Intent.ACTION_VIEW, Uri.parse("https://github.com/AskewMisins/photo-board" + page)));
+                } catch (ActivityNotFoundException e) {
+                    Toast.makeText(MainActivity.this, "This phone has no browser", Toast.LENGTH_LONG).show();
+                }
+            });
         }
 
         @JavascriptInterface

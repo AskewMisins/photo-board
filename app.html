@@ -35,21 +35,23 @@
         </div>
         <div id="grid"></div>
         <p id="hint" class="dim pad" style="margin: 0; padding-bottom: 8px">
-          Hold a photo and drag it to change the order.
+          Tap a photo to see it big. Hold and drag it to change the order.
         </p>
         <div class="pad">
           <label class="btn main" style="width: 100%"
             ><span id="more">Choose photos</span><input id="pick" type="file" accept="image/*" multiple
           /></label>
         </div>
+        <p id="stop" class="dim pad" hidden></p>
+        <footer id="foot"></footer>
       </section>
       <section id="faces">
         <div id="stage"><canvas id="fc"></canvas></div>
         <div class="strip" id="strip"></div>
         <p class="dim pad" id="ftext" style="margin: 4px 0 0; padding-bottom: 0"></p>
         <div class="tools">
-          <div class="row" id="kinds"></div>
           <div class="row" id="who"></div>
+          <div class="row" id="kinds"></div>
           <div class="row" id="blurrow">
             <input id="soft" type="range" min="6" max="16" step="1" aria-label="How strong the blur is" />
           </div>
@@ -73,11 +75,23 @@
         <div class="tools" id="la" style="height: 42%; overflow-y: auto"></div>
       </section>
       <section id="save"><div id="out"></div></section>
+      <section id="report"><div id="rep"></div></section>
     </main>
     <nav>
       <button data-t="photos">Photos</button><button data-t="faces">Faces</button
       ><button data-t="look">Look</button><button data-t="save">Save</button>
     </nav>
+    <div id="lib" class="over" hidden>
+      <div class="bar"><button id="lx" aria-label="Close">×</button><b>Pick photos</b></div>
+      <div class="row" id="ls"></div>
+      <div id="lm"></div>
+      <div class="foot" id="lb"></div>
+    </div>
+    <div id="view" class="over" hidden>
+      <div class="bar"><button id="vx" aria-label="Close">×</button><b id="vt"></b></div>
+      <div id="va"></div>
+      <div class="foot" id="vb"></div>
+    </div>
     <script type="text/plain" id="wasm">
       {{wasm}}
     </script>
@@ -88,7 +102,7 @@
       {{engine}}
     </script>
     <script>
-      {{app}} {{board}}
+      {{app}} {{report}} {{pick}} {{scenes}} {{board}}
     </script>
   </body>
 </html>

@@ -239,11 +239,13 @@ label:focus-within {
   position: relative;
   margin: 0 16px;
 }
+#stage {
+  touch-action: none;
+}
 #fc {
   position: absolute;
   inset: 0;
   margin: auto;
-  touch-action: none;
   border-radius: 4px;
 }
 .strip {
@@ -388,9 +390,12 @@ input[type='text'] {
   position: absolute;
   border: 3px solid var(--pen);
   border-radius: 4px;
-  touch-action: none;
+  pointer-events: none;
   display: none;
-  cursor: move;
+}
+#board.hold {
+  touch-action: none;
+  overflow: hidden;
 }
 #dots {
   flex: none;
@@ -448,4 +453,252 @@ input[type='text'] {
 }
 .th.busy canvas {
   opacity: 0.45;
+}
+/* small grey lines at the bottom of the first page, and the report */
+#foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0 16px 10px;
+}
+#rep .btn {
+  flex: 1 0 auto;
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 0 14px;
+}
+#foot a,
+#foot button,
+#stop button,
+#rep p a {
+  border: 0;
+  background: none;
+  min-height: 0;
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 20px;
+  text-decoration: none;
+  padding: 6px 12px;
+}
+#stop {
+  margin: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  text-align: center;
+  font-size: 14px;
+}
+#stop button,
+#rep p a {
+  color: var(--pen);
+  font-size: inherit;
+  padding: 7px 6px;
+}
+#rep p a {
+  padding: 0;
+  text-decoration: underline;
+}
+#report {
+  overflow-y: auto;
+}
+#rep {
+  padding: 4px 16px 24px;
+}
+#rep h2 {
+  font:
+    600 22px/1.2 BarlowC,
+    sans-serif;
+  margin: 8px 0 4px;
+}
+#rep pre {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+  font:
+    13px/1.5 ui-monospace,
+    monospace;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-height: 42vh; /* so that Copy stays in sight */
+  overflow-y: auto;
+  user-select: text;
+  -webkit-user-select: text;
+}
+/* ready styles */
+.style {
+  flex: none;
+  border: 0;
+  background: none;
+  padding: 0;
+  width: 80px;
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--dim);
+  text-align: center;
+}
+.style canvas {
+  display: block;
+  width: 76px;
+  height: 95px;
+  margin: 2px auto 4px;
+  border-radius: 6px;
+  background: var(--line);
+}
+.style.on {
+  color: var(--pen);
+  font-weight: 600;
+}
+.style.on canvas {
+  outline: 3px solid var(--pen);
+  outline-offset: 1px;
+}
+select.chip {
+  color: inherit;
+  background: var(--panel);
+  max-width: 46vw;
+}
+/* the picker and the big photo lie over everything */
+.over {
+  position: fixed;
+  inset: env(safe-area-inset-top) 0 0;
+  z-index: 20;
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.over[hidden] {
+  display: none;
+}
+#view {
+  background: #0d100f;
+  color: #f1f4f3;
+  --line: #4a5552;
+  --pen: #8fb0ff;
+  --on: #0d1a38;
+  --dim: #b4bfbc;
+  z-index: 21;
+}
+.bar {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+.bar button {
+  width: 56px;
+  height: 52px;
+  border: 0;
+  background: none;
+  font-size: 30px;
+  line-height: 1;
+}
+.bar b {
+  font:
+    600 21px/1.2 BarlowC,
+    sans-serif;
+}
+#va {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+}
+#va > * {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  max-width: 100%;
+  max-height: 100%;
+}
+#va > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.foot {
+  flex: none;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 10px 16px calc(12px + env(safe-area-inset-bottom));
+}
+.foot .btn.main {
+  flex: 1;
+}
+.foot .btn:disabled {
+  opacity: 1;
+  background: none;
+  color: var(--dim);
+  border-color: transparent;
+  font-weight: 400;
+}
+#ls {
+  flex: none;
+  padding-bottom: 8px;
+}
+#lm {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 4px;
+  display: flex;
+  flex-direction: column;
+}
+.mo {
+  flex: none;
+}
+.mo h3 {
+  font:
+    600 19px/1 BarlowC,
+    sans-serif;
+  margin: 0;
+  padding: 14px 8px 8px;
+}
+.lg {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  align-content: start;
+}
+.lt {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  background: var(--line);
+  overflow: hidden;
+}
+.lt img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  pointer-events: none;
+}
+.lt b {
+  display: none;
+  position: absolute;
+  right: 5px;
+  top: 5px;
+  min-width: 26px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--pen);
+  color: var(--on);
+  font:
+    600 16px/26px BarlowC,
+    sans-serif;
+}
+.lt.on b {
+  display: block;
+}
+.lt.on img {
+  transform: scale(0.86);
+  border-radius: 6px;
+}
+.lt.in img {
+  opacity: 0.4;
 }

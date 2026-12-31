@@ -2,6 +2,10 @@
 <!-- No INTERNET permission on purpose: this app can't send anything anywhere. Never add it. -->
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="no.askew.photoboard">
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Only for the app's own picker, and only if you say yes. Without it the app uses Android's picker. The place a photo was taken (ACCESS_MEDIA_LOCATION) is not asked for, so Android itself leaves it out. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
     <application android:label="Photo board" android:icon="@mipmap/ic_launcher" android:allowBackup="false" android:largeHeap="true" android:theme="@style/App">
         <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTask" android:windowSoftInputMode="adjustResize"
             android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|uiMode|density|fontScale|locale|layoutDirection">

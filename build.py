@@ -27,7 +27,10 @@ for k, v in dict(
     weights=b("engine/weights.bin"),
     engine=t("engine.js"),
     app=t("app.js"),
+    pick=t("pick.js"),
+    scenes=t("scenes.js"),
     board=t("board.js"),
+    report=t("report.js"),
 ).items():
     assert s.count("{{" + k + "}}") == 1 and "</script" not in v
     s = s.replace("{{" + k + "}}", v)

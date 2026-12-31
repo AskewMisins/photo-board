@@ -64,6 +64,34 @@ function back(v, [x, y, w, h, s]) {
   if (v.t === 3) [x, y, w, h] = [v.w - y - h, x, h, w];
   return [x + v.x, y + v.y, w, h, s];
 }
+// The day the photo was taken, out of the hidden details. Only used to sort by month; it never gets into a saved picture.
+function taken(b) {
+  try {
+    const v = new DataView(b);
+    if (v.getUint16(0) !== 0xffd8) return 0;
+    for (let i = 2; i + 12 < v.byteLength; ) {
+      const m = v.getUint16(i);
+      if (m === 0xffda) return 0;
+      if (m === 0xffe1 && v.getUint32(i + 4) === 0x45786966) {
+        const t = i + 10,
+          le = v.getUint16(t) === 0x4949,
+          u2 = (o) => v.getUint16(t + o, le),
+          u4 = (o) => v.getUint32(t + o, le),
+          find = (d, tag) => {
+            for (let n = u2(d), k = 0; k < n; k++) if (u2(d + 2 + k * 12) === tag) return u4(d + 10 + k * 12);
+            return 0;
+          },
+          ex = find(u4(4), 0x8769),
+          at = ex && (find(ex, 0x9003) || find(ex, 0x9004));
+        if (!at) return 0;
+        const s = String.fromCharCode(...new Uint8Array(b, t + at, 19)).match(/\d+/g).map(Number);
+        return s[0] > 1900 ? new Date(s[0], s[1] - 1, s[2], s[3], s[4], s[5]).getTime() || 0 : 0;
+      }
+      i += 2 + v.getUint16(i + 2);
+    }
+  } catch {} // a photo without a day is fine
+  return 0;
+}
 // Everything heavy happens here: opening the photo, making it smaller, looking for faces. The page only gets the result.
 function look(go, big) {
   const w = big.width,
@@ -113,13 +141,14 @@ if (typeof document === 'undefined' && typeof self !== 'undefined') {
     }
     let big;
     try {
+      const date = taken(await d.file.slice(0, 262144).arrayBuffer());
       const img = await createImageBitmap(d.file);
       big = shrink(img, d.side);
       img.close();
       const small = shrink(big, 420),
         a = await createImageBitmap(big),
         b = await createImageBitmap(small);
-      postMessage({ id: d.id, c: a, s: b }, [a, b]);
+      postMessage({ id: d.id, c: a, s: b, date }, [a, b]);
     } catch (e) {
       return postMessage({ id: d.id, bad: String(e) });
     }
