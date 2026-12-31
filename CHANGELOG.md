@@ -1,5 +1,9 @@
 # What changed
 
+## 1.2.1, 31 December 2026
+
+- The report names the right web engine in the Android app. It said "Version/4" on every phone. Now you see the real Chrome number, which helps when something only goes wrong on one phone.
+
 ## 1.2, 31 December 2026
 
 - **Its own photo picker** in the Android app: by month and album, tap to pick, hold to see a photo big, swipe to the next one. Android asks you once if the app may see your photos. You can say no, or allow only some, and Android's own picker still works. The app still has no internet permission.

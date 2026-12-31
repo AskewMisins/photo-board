@@ -4,7 +4,7 @@
 // What may be in it is a fixed list of words (STEPS) with a number at most. So there is no place where a photo,
 // a file name, a title you typed or anything about a face could slip in. Error texts go through tidy() first.
 
-const VERSION = '1.2';
+const VERSION = '1.2.1';
 const PAGE = 'https://github.com/AskewMisins/photo-board';
 const STEPS = {
   start: 'app started',
@@ -106,7 +106,8 @@ const ago = (ms) => {
 function report() {
   const l = trail.get(),
     now = Date.now(),
-    web = navigator.userAgent.match(/(?:Chrome|Firefox|Version)\/[\d]+/)?.[0] || 'unknown';
+    ua = navigator.userAgent, // inside an Android app it says Version/4.0 before the real Chrome number
+    web = (ua.match(/(?:Chrome|Firefox)\/\d+/) || ua.match(/Version\/\d+/))?.[0] || 'unknown';
   let phone = '';
   try {
     phone = window.Phone?.facts?.() || ''; // the Android app: phone, Android, memory, why it was closed

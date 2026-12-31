@@ -185,6 +185,8 @@ It needs Android 10 or newer. On an iPhone, use the web page. I haven't tested i
 
 ## What's new
 
+**1.2.1:** the report names the right web engine.
+
 **1.2:** its own photo picker, 22 styles, a slide for every month, choose which part of a photo shows, and covers you can move from anywhere on the screen. Also "Report a problem". Everything else is in [the list of changes](CHANGELOG.md).
 
 ## What's coming
@@ -216,7 +218,7 @@ No frameworks and nothing to install for the page. `python3 build.py` puts every
 - **The promise in code:** the `Content-Security-Policy` line in `app.html`, and `android/AndroidManifest.xml` without internet permission.
 - **One function, `drawPhoto()`, draws every photo**, on screen and in the saved file, so a cover can't be forgotten in one of them.
 - **Tests:** `node tests/phone.mjs docs out tests/walk.mjs photo1.jpg photo2.jpg`. They need Node and Chromium, or set `BROWSER=google-chrome`. `tests/clean.mjs` paints different colors under each cover and checks that the saved picture stays the same. `tests/fingers.mjs` and `tests/picker.mjs` try every finger movement. `tests/report.mjs` puts names, addresses and file names into errors and checks that none of them reach the report.
-- **Android:** `KEY=/folder/with/your/key bash android/build.sh 4 1.2`. The version must be the same as in `report.js`.
+- **Android:** `KEY=/folder/with/your/key bash android/build.sh 5 1.2.1`. The version must be the same as in `report.js`.
   **Never put your signing key or its password on GitHub.** Whoever has it can bring out a fake update of your app. Keep it outside this folder.
 
 ## How it was made

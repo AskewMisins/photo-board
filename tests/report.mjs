@@ -28,6 +28,15 @@ export default async ({ ev, snap, pick, z, pics, c }) => {
   const t = await ev(`document.querySelector('#rep pre').textContent`);
   console.log(t);
   ok('nothing private', !secret.some((s) => t.toLowerCase().includes(s.toLowerCase())), secret.filter((s) => t.includes(s)).join());
+  for (const [ua, want] of [
+    ['Mozilla/5.0 (Linux; Android 17; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/155.0.0.0 Mobile Safari/537.36', 'Chrome/155'],
+    ['Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1', 'Version/18'],
+    ['Mozilla/5.0 (Android 16; Mobile; rv:150.0) Gecko/150.0 Firefox/150.0', 'Firefox/150'],
+  ]) {
+    await c('Emulation.setUserAgentOverride', { userAgent: ua });
+    ok('web engine ' + want, (await ev('report()')).includes('Web engine: ' + want + '\n'));
+  }
+  await c('Emulation.setUserAgentOverride', { userAgent: '' });
   ok('names the errors', /made up/.test(t) && /null/.test(t));
   ok('names the steps', ['photos added', 'opened Faces', 'pictures made', 'all photos ready'].every((s) => t.includes(s)));
   ok('no link carries the report', (await ev(`[...document.querySelectorAll('#rep a, #foot a')].every((a) => /^https:\\/\\/github\\.com\\/AskewMisins\\/photo-board\\/[a-z/]+$/.test(a.href))`)) === true);
