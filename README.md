@@ -21,6 +21,8 @@ Once a face is out there, you can't take it back:
 - **Big companies** can learn a face and follow a person for years, before that person is old enough to have an opinion.
 - **The file itself** can tell where the photo was taken, when, and with which phone.
 
+That last one really happens. In 2012 John McAfee, the man behind the antivirus, was hiding from the police. A magazine posted a photo of him, and the location was still inside the file, so everybody knew where he was. He could have used this app.
+
 So the face has to be gone *before* the photo gets anywhere near an app like Instagram. A see-through layer on top doesn't help, because the face is still there underneath. A child can decide about their own face when they are old enough.
 
 I didn't find a tool that did this the way I wanted, so I made one.
